@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Life City · BIM Management Hub</title>
-<meta name="description" content="Life City BIM Management Hub: coordinación 4D en obra, BIM Hub Visor, Claude MCP para Revit, plugins LandX, Clash Resolver y Diseñador con IA. Desde Cali para el mundo.">
+<meta name="description" content="Instala los complementos y prepara tu obra para la Coordinación BIM Total. Life City BIM Management Hub: BIM Hub Visor, Claude MCP para Revit, plugins LandX, Clash Resolver y Diseñador con IA. Manejamos tus proyectos con estándares de talla mundial.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a110d'/><text x='16' y='23' font-family='sans-serif' font-size='17' font-weight='900' fill='%23b8963e' text-anchor='middle'>LC</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,10 +112,18 @@ header{position:sticky; top:0; z-index:60; background:rgba(10,17,13,.9); backdro
   background-image:linear-gradient(var(--border-g) 1px,transparent 1px),linear-gradient(90deg,var(--border-g) 1px,transparent 1px);
   background-size:74px 74px; mask-image:linear-gradient(180deg,#000,transparent 80%)}
 .hero .wrap{width:100%; padding-block:80px 64px}
-.hero h1{font-size:clamp(58px,11.5vw,168px); line-height:.82; letter-spacing:-.01em}
-.hero h1 .l{display:block; overflow:hidden}
+.hero h1{font-size:clamp(44px,7.6vw,116px); line-height:.86; letter-spacing:-.01em}
+.hero h1 .l{display:block; overflow:hidden; padding-bottom:.04em}
 .hero h1 .l > span{display:inline-block; transform:translateY(105%); animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
-.hero h1 .l:nth-child(2) > span{animation-delay:.12s; color:var(--gold)}
+.hero h1 .l:nth-child(2) > span{animation-delay:.12s}
+.hero h1 .l:nth-child(3) > span{animation-delay:.24s; color:var(--gold)}
+/* los 3 pasos del mantra */
+.mantra{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border-g); border:1px solid var(--border-g); min-width:min(560px,100%)}
+@media(max-width:640px){.mantra{grid-template-columns:1fr}}
+.mantra a{display:flex; gap:12px; align-items:center; background:rgba(14,24,16,.88); padding:14px 16px; text-decoration:none; transition:background .18s}
+.mantra a:hover{background:var(--surface2)}
+.mantra b{font-family:var(--cond); font-weight:900; font-size:26px; line-height:1; color:var(--gold)}
+.mantra span{font-family:var(--cond); font-weight:700; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); line-height:1.2}
 @keyframes up{to{transform:none}}
 .hero .lead{font-size:clamp(17px,1.9vw,22px); color:var(--soft); max-width:46ch; margin-top:26px}
 .hero-row{display:flex; justify-content:space-between; align-items:flex-end; gap:28px; flex-wrap:wrap; margin-top:34px}
@@ -332,23 +340,21 @@ footer{padding-block:56px 36px; background:var(--bg2)}
 <div class="hero" id="top">
   <div class="hero-bg" id="hero-bg" role="img" aria-label="Ingeniero en obra revisando el modelo en una tablet"></div>
   <div class="wrap">
-    <span class="eyebrow">Cali, Colombia · Para el mundo</span>
-    <h1 id="coordinar-h"><span class="l"><span>Empieza a</span></span><span class="l"><span>coordinar</span></span></h1>
-    <p class="lead">Campo y oficina sincronizados: el cronograma, el modelo y el avance real de la obra en un solo punto de verdad. Así se coordina la construcción urbana que viene.</p>
+    <span class="eyebrow">Manejamos tus proyectos con estándares de talla mundial</span>
+    <h1><span class="l"><span>Instala los complementos</span></span><span class="l"><span>y prepara tu obra para la</span></span><span class="l"><span>Coordinación BIM Total</span></span></h1>
+    <p class="lead">Claude conectado a Revit, los plugins de Life City y el BIM Hub Visor: tu modelo listo para coordinar todas las disciplinas antes de construir.</p>
     <div class="hero-row">
       <div class="hero-cta">
-        <a class="btn btn-gold" href="#coordinar">Ver servicios 4D ↓</a>
-        <a class="btn btn-ghost" data-link="prueba4d" href="https://wa.link/p1ji2h" target="_blank" rel="noopener">Agenda tu prueba gratuita ↗</a>
+        <a class="btn btn-gold" href="#mcp">Instalar los complementos ↓</a>
+        <a class="btn btn-ghost" data-link="bimTotal" href="https://coordinacionbimtotal.netlify.app/" target="_blank" rel="noopener">Coordinación BIM Total ↗</a>
       </div>
-      <div class="legend" aria-label="Leyenda de avance 4D">
-        <div style="--c:var(--crit)"><i></i>Crítico</div>
-        <div style="--c:var(--ok)"><i></i>Finalizado</div>
-        <div style="--c:var(--warn)"><i></i>En proceso</div>
-        <div style="--c:rgba(238,244,239,.25)"><i></i>No iniciado</div>
-      </div>
+      <nav class="mantra" aria-label="Los tres pasos">
+        <a href="#mcp"><b>01</b><span>Instala los complementos</span></a>
+        <a href="#calma"><b>02</b><span>Prepara tu obra</span></a>
+        <a data-link="bimTotal" href="https://coordinacionbimtotal.netlify.app/" target="_blank" rel="noopener"><b>03</b><span>Coordinación BIM Total</span></a>
+      </nav>
     </div>
   </div>
-  <span class="scroll-cue" aria-hidden="true">Desliza</span>
 </div>
 
 <!-- ══════════ RECORRIDO 4D (scroll horizontal) ══════════ -->
@@ -409,7 +415,7 @@ footer{padding-block:56px 36px; background:var(--bg2)}
       <article class="slide end">
         <div class="slide-body">
           <span class="eyebrow">Paso 05 · Tu obra</span>
-          <h3>Coordina tu próxima obra con Life City</h3>
+          <h3>Prepara tu obra para la Coordinación BIM Total</h3>
           <p>Coordinación 4D en obra y Coordinación BIM Total: interferencias resueltas antes de construir y avance controlado mientras construyes.</p>
           <div class="btns">
             <a class="btn btn-gold" data-link="prueba4d" href="https://wa.link/p1ji2h" target="_blank" rel="noopener">Agenda tu prueba gratuita ↗</a>
@@ -698,9 +704,9 @@ footer{padding-block:56px 36px; background:var(--bg2)}
       <div>
         <a class="brand" href="#top">
           <span class="brand-mark">LC</span>
-          <span class="brand-txt">LIFE CITY<span class="brand-sub">BIM MANAGEMENT HUB · CALI, COLOMBIA</span></span>
+          <span class="brand-txt">LIFE CITY<span class="brand-sub">BIM MANAGEMENT HUB · COLOMBIA, LATAM</span></span>
         </a>
-        <p style="color:var(--muted);font-size:13.5px;max-width:40ch;margin-top:14px">Coordinación BIM Total. Desde Cali para el mundo.</p>
+        <p style="color:var(--muted);font-size:13.5px;max-width:40ch;margin-top:14px">Instala los complementos y prepara tu obra para la Coordinación BIM Total. Manejamos tus proyectos con estándares de talla mundial.</p>
       </div>
       <div class="f-links">
         <a href="#coordinar">Coordinar</a>
