@@ -12,7 +12,7 @@
 <style>
 /* Identidad Life City (lifecity.com.co): verde bosque + oro, Barlow Condensed.
    Estructura: header con pestañas Misión/Visión/Valores → hero "Empieza a coordinar" (4D) →
-   recorrido horizontal 4D → Calma Haven interactivo → ecosistema → plugins → SOP del MCP → proyectos. */
+   3 plugins + curso (requisito) → Claude MCP: beneficios, MCP + plugins e instalación breve → recorrido 4D → Calma Haven → ecosistema → proyectos y plazas. */
 :root{
   --bg:#0a110d; --bg2:#0e1810; --surface:#121f15; --surface2:#172618;
   --green:#2e5c3a; --green-lt:#3d7a4e;
@@ -224,9 +224,10 @@ section{padding-block:96px; border-bottom:1px solid var(--border)}
 .card{grid-column:span 2; background:var(--bg2); padding:32px 28px 28px; display:flex; flex-direction:column; gap:12px; position:relative; overflow:hidden; min-width:0; transition:background .2s}
 .card:hover{background:var(--surface)}
 .card.w3{grid-column:span 3}
+.card.w6{grid-column:span 6}
 .card.hl{background:linear-gradient(150deg,rgba(184,150,62,.18),var(--bg2) 65%)}
-@media(max-width:980px){.card,.card.w3{grid-column:span 3}}
-@media(max-width:640px){.eco{grid-template-columns:1fr} .card,.card.w3{grid-column:auto}}
+@media(max-width:980px){.card,.card.w3{grid-column:span 3} .card.w6{grid-column:span 6}}
+@media(max-width:640px){.eco{grid-template-columns:1fr} .card,.card.w3,.card.w6{grid-column:auto}}
 .card .ico{width:46px; height:46px; display:grid; place-items:center; border:1px solid var(--gold); color:var(--gold); font-family:var(--cond); font-weight:900; font-size:16px}
 .card h3{font-size:28px}
 .card p{color:var(--muted); font-size:14.5px}
@@ -251,39 +252,70 @@ section{padding-block:96px; border-bottom:1px solid var(--border)}
 .plug-foot p{color:var(--soft); font-size:15px}
 .plug-foot b{color:var(--gold-lt); font-weight:600}
 
-/* ═════════ SOP MCP ═════════ */
+/* ═════════ MCP: REQUISITO ═════════ */
 #mcp{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
-.sop{display:grid; grid-template-columns:280px 1fr; gap:0; border:1px solid var(--border-g); background:var(--surface)}
-@media(max-width:900px){.sop{grid-template-columns:1fr}}
-.sop-nav{border-right:1px solid var(--border-g); padding:18px 0; display:flex; flex-direction:column}
-@media(max-width:900px){.sop-nav{border-right:none; border-bottom:1px solid var(--border-g); flex-direction:row; overflow-x:auto; padding:0}}
-.sop-nav button{display:flex; gap:12px; align-items:center; text-align:left; background:none; border:none; color:var(--muted); padding:12px 22px; cursor:pointer;
-  font-family:var(--cond); font-weight:700; font-size:15px; letter-spacing:.06em; text-transform:uppercase; border-left:3px solid transparent}
-@media(max-width:900px){.sop-nav button{flex:0 0 auto; border-left:none; border-bottom:3px solid transparent; padding:14px 16px}}
-.sop-nav button .k{width:28px; height:28px; flex-shrink:0; display:grid; place-items:center; border:1px solid var(--border-g); font-size:13px}
-.sop-nav button.done .k{background:var(--green); border-color:var(--green-lt); color:var(--text)}
-.sop-nav button[aria-selected="true"]{color:var(--gold-lt); background:var(--surface2); border-color:var(--gold)}
-.sop-nav button[aria-selected="true"] .k{border-color:var(--gold)}
-@media(max-width:900px){.sop-nav button .t{display:none}}
-.sop-prog{margin-top:auto; padding:18px 22px 4px; font-size:12px; color:var(--muted)}
-.sop-prog i{display:block; height:3px; background:var(--border-g); margin-top:8px}
-.sop-prog i b{display:block; height:100%; width:0; background:var(--green-lt); transition:width .3s}
-@media(max-width:900px){.sop-prog{display:none}}
-.sop-pane{padding:38px 38px 32px; min-width:0}
-@media(max-width:520px){.sop-pane{padding:28px 18px}}
-.sop-pane h3{font-size:clamp(28px,3vw,40px); margin:8px 0 14px}
-.sop-pane > p,.sop-pane li{color:var(--soft); font-size:15.5px}
-.sop-pane ol,.sop-pane ul{padding-left:22px; margin:14px 0; display:grid; gap:8px}
-.sop-pane code{font-family:var(--mono); font-size:13px; background:var(--bg2); border:1px solid var(--border-g); padding:1px 6px; color:var(--gold-lt)}
-.code{position:relative; margin:16px 0; border:1px solid var(--border-g); background:var(--bg)}
-.code pre{margin:0; padding:18px 18px; overflow-x:auto; font-family:var(--mono); font-size:13px; line-height:1.55; color:var(--soft)}
-.code .cp{position:absolute; top:8px; right:8px; padding:6px 10px; font-size:11.5px}
-.callout{margin:16px 0; padding:14px 16px; border-left:3px solid var(--gold); background:rgba(184,150,62,.08); font-size:14px; color:var(--soft)}
-.callout.g{border-color:var(--green-lt); background:rgba(61,122,78,.12)}
-.sop-foot{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:26px; padding-top:20px; border-top:1px solid var(--border-g)}
+.ben{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border-g); border:1px solid var(--border-g)}
+@media(max-width:900px){.ben{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.ben{grid-template-columns:1fr}}
+.ben .b{background:var(--bg2); padding:24px 24px 22px}
+.ben b{display:block; font-family:var(--cond); font-weight:800; font-size:21px; text-transform:uppercase; letter-spacing:.02em; color:var(--gold-lt)}
+.ben p{color:var(--soft); font-size:14.5px; margin-top:8px}
+.combo-h{margin:56px 0 20px}
+.combo-h h3{font-size:clamp(28px,3.4vw,42px); margin-top:8px}
+.combos{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+@media(max-width:900px){.combos{grid-template-columns:1fr}}
+.combo{border:1px solid var(--gold); background:linear-gradient(150deg,rgba(184,150,62,.14),var(--surface) 60%); padding:24px 22px; display:flex; flex-direction:column; gap:14px}
+.combo .pair{display:flex; align-items:center; gap:10px; font-family:var(--cond); font-weight:900; font-size:20px; color:var(--gold); text-transform:uppercase}
+.combo .pair span{color:var(--text)}
+.combo .pair span:first-child{padding:3px 8px; border:1px solid var(--gold); color:var(--gold); font-size:15px}
+.combo .pair img{width:34px; height:34px; object-fit:contain}
+.combo p{color:var(--soft); font-size:14.5px}
+.inst{margin-top:56px; border:1px solid var(--border-g); background:var(--surface); padding:30px 30px 24px}
+@media(max-width:520px){.inst{padding:24px 16px 20px}}
+.inst-h{display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:20px}
+.inst-h h3{font-size:clamp(24px,2.8vw,34px); margin-top:8px}
+.inst-prog{font-family:var(--cond); font-weight:800; font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding:6px 12px; border:1px solid var(--border-g)}
+.inst.ok .inst-prog{color:var(--text); border-color:var(--green-lt); background:var(--green)}
+.inst-steps{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+@media(max-width:900px){.inst-steps{grid-template-columns:1fr}}
+.inst-steps li{position:relative; border:1px solid var(--border-g); background:var(--bg2); padding:20px 18px 18px; display:flex; flex-direction:column; gap:8px}
+.inst-steps li.done{border-color:var(--green-lt)}
+.inst-steps .n{width:30px; height:30px; display:grid; place-items:center; border:1px solid var(--gold); color:var(--gold); font-family:var(--cond); font-weight:900}
+.inst-steps li.done .n{background:var(--green); border-color:var(--green-lt); color:var(--text)}
+.inst-steps b{font-family:var(--cond); font-weight:800; font-size:19px; text-transform:uppercase}
+.inst-steps p{color:var(--soft); font-size:14px}
+.inst-steps code{font-family:var(--mono); font-size:12.5px; background:var(--bg); border:1px solid var(--border-g); padding:1px 5px; color:var(--gold-lt)}
+.inst-steps a{color:var(--gold-lt)}
+.inst-steps .cp{align-self:flex-start; padding:9px 14px; font-size:12px}
+.inst-steps .chk{position:absolute; top:16px; right:14px; font-size:11.5px; gap:6px}
 .chk{display:flex; align-items:center; gap:10px; cursor:pointer; font-family:var(--cond); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:13.5px; color:var(--soft)}
 .chk input{width:18px; height:18px; accent-color:var(--green-lt)}
-.sop-extra{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:26px}
+.inst-f{display:flex; gap:12px; flex-wrap:wrap; margin-top:20px}
+/* curso (requisito) */
+.curso{display:grid; grid-template-columns:1fr 300px; margin-top:28px; border:1px solid var(--gold); background:linear-gradient(135deg,rgba(184,150,62,.18),var(--surface) 60%)}
+@media(max-width:820px){.curso{grid-template-columns:1fr}}
+.curso-l{padding:30px 30px 26px; display:flex; flex-direction:column; gap:12px; min-width:0}
+.curso-l h3{font-size:clamp(28px,3.4vw,42px)}
+.curso-l p{color:var(--soft); font-size:15.5px; max-width:58ch}
+.curso-l ul{list-style:none; padding:0; margin:4px 0 0; display:grid; gap:8px}
+.curso-l li{color:var(--soft); font-size:14.5px; padding-left:24px; position:relative}
+.curso-l li::before{content:'✓'; position:absolute; left:0; color:var(--gold); font-weight:600}
+.curso-l a{color:var(--gold-lt)}
+.curso-r{border-left:1px solid var(--border); padding:30px 28px; display:flex; flex-direction:column; justify-content:center; gap:14px}
+@media(max-width:820px){.curso-r{border-left:none; border-top:1px solid var(--border)}}
+.precio{font-family:var(--cond); font-weight:900; font-size:52px; line-height:1; color:var(--gold)}
+.precio small{display:block; font-family:var(--sans); font-weight:400; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-top:10px}
+.tiny{font-size:12.5px; color:var(--muted)}
+/* requisitos de las plazas */
+.req-list{list-style:none; padding:0; margin:12px 0 0; display:grid; gap:8px}
+.req-list li{display:flex; align-items:center; gap:12px; flex-wrap:wrap; font-size:14.5px; color:var(--soft)}
+.req-list .chk{font-family:var(--sans); font-weight:400; letter-spacing:0; text-transform:none; font-size:14.5px}
+.req-list .mk{width:18px; height:18px; border:1px solid var(--border-g); display:grid; place-items:center; font-size:12px}
+.req-list li.ok .mk{background:var(--green); border-color:var(--green-lt)}
+.req-list li.ok .mk::after{content:'✓'; color:var(--text)}
+.req-list li.ok{color:var(--text)}
+.req-go-link{font-family:var(--cond); font-weight:800; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); text-decoration:none}
+.req-go-link:hover{color:var(--gold-lt)}
 
 /* proyectos */
 .proj{display:grid; grid-template-columns:auto 1fr auto; gap:28px; align-items:center; border:1px solid var(--border-g);
@@ -376,10 +408,10 @@ footer{padding-block:56px 36px; background:var(--bg2)}
       <button class="tab" type="button" data-drop="vision" aria-expanded="false" aria-controls="drop">Visión<span class="car">▾</span></button>
       <button class="tab" type="button" data-drop="valores" aria-expanded="false" aria-controls="drop">Valores<span class="car">▾</span></button>
       <span class="tab-sep" aria-hidden="true"></span>
-      <a class="tab" href="#coordinar">Coordinar</a>
-      <a class="tab" href="#ecosistema">Ecosistema</a>
       <a class="tab" href="#plugins">Plugins</a>
-      <a class="tab" href="#mcp">Instalar MCP</a>
+      <a class="tab" href="#mcp">MCP</a>
+      <a class="tab" href="#coordinar">Coordinar</a>
+      <a class="tab" href="#proyectos">Proyectos</a>
     </nav>
     <div style="display:flex; gap:10px; align-items:center">
       <a class="btn btn-gold btn-visor" data-link="visor" href="https://bim-hub-visor.lifecity.workers.dev/" target="_blank" rel="noopener" aria-label="Abrir BIM Hub Visor (pestaña nueva)"><span class="long">Abrir&nbsp;</span>BIM Hub Visor ↗</a>
@@ -404,17 +436,137 @@ footer{padding-block:56px 36px; background:var(--bg2)}
     <p class="lead">Claude conectado a Revit, los plugins de Life City y el BIM Hub Visor: tu modelo listo para coordinar todas las disciplinas antes de construir.</p>
     <div class="hero-row">
       <div class="hero-cta">
-        <a class="btn btn-gold" href="#mcp">Instalar los complementos ↓</a>
+        <a class="btn btn-gold" href="#plugins">Ver los complementos ↓</a>
         <a class="btn btn-ghost" data-link="bimTotal" href="https://coordinacionbimtotal.netlify.app/" target="_blank" rel="noopener">Coordinación BIM Total ↗</a>
       </div>
       <nav class="mantra" aria-label="Los tres pasos">
-        <a href="#mcp"><b>01</b><span>Instala los complementos</span></a>
+        <a href="#plugins"><b>01</b><span>Instala los complementos</span></a>
         <a href="#calma"><b>02</b><span>Prepara tu obra</span></a>
         <a data-link="bimTotal" href="https://coordinacionbimtotal.netlify.app/" target="_blank" rel="noopener"><b>03</b><span>Coordinación BIM Total</span></a>
       </nav>
     </div>
   </div>
 </div>
+
+<!-- ══════════ PLUGINS ══════════ -->
+<section id="plugins">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow green">01 · Los complementos · Revit 2024–2027</span>
+        <h2>Tres plugins, un flujo</h2>
+      </div>
+      <p>Del lote al diseño y del diseño a la coordinación. Funcionan sobre el Claude MCP para Revit, que es el requisito para usarlos.</p>
+    </div>
+    <div class="plugs reveal">
+      <a class="plug" data-link="plugins" href="https://lifecity-plugins.netlify.app/" target="_blank" rel="noopener">
+        <img src="https://lifecity-plugins.netlify.app/assets/landx-icon.svg" alt="" width="54" height="54" loading="lazy">
+        <span class="scope">Exclusivo Cali</span>
+        <h3>LandX</h3>
+        <p>De la foto de la valla al lote, el catastro y la masa normativa POT dentro de tu modelo.</p>
+        <span class="go">Ver LandX ↗</span>
+      </a>
+      <a class="plug" data-link="plugins" href="https://lifecity-plugins.netlify.app/" target="_blank" rel="noopener">
+        <img src="https://lifecity-plugins.netlify.app/assets/clash-resolver-logo.svg" alt="" width="54" height="54" loading="lazy">
+        <span class="scope">Todas las ciudades</span>
+        <h3>Clash Resolver</h3>
+        <p>Detecta interferencias MEP contra estructura y vínculos, y la IA te dice cuál resolver primero y cómo.</p>
+        <span class="go">Ver Clash Resolver ↗</span>
+      </a>
+      <a class="plug" data-link="plugins" href="https://lifecity-plugins.netlify.app/" target="_blank" rel="noopener">
+        <img src="https://lifecity-plugins.netlify.app/assets/disenador-ia-logo.svg" alt="" width="54" height="54" loading="lazy">
+        <span class="scope">Todas las ciudades</span>
+        <h3>Diseñador con IA</h3>
+        <p>Del suelo de masa a la planta amoblada: 3 opciones por paso y modelado con objetos nativos de Revit.</p>
+        <span class="go">Ver Diseñador ↗</span>
+      </a>
+    </div>
+    <div class="curso reveal">
+      <div class="curso-l">
+        <span class="eyebrow">Requisito · El curso</span>
+        <h3>Life City BIM Management Hub</h3>
+        <p>Los tres plugins vienen dentro del curso. Aprendes a usarlos con el método de Coordinación BIM Total de Life City, y quedas listo para coordinar tu propia obra.</p>
+        <ul>
+          <li>LandX, Clash Resolver y Diseñador con IA incluidos</li>
+          <li>El método de Coordinación BIM Total, paso a paso</li>
+          <li>Te da derecho a postular tu proyecto a una de las <a href="#plazas">3 plazas de coordinación</a></li>
+        </ul>
+      </div>
+      <div class="curso-r">
+        <div class="precio">USD 300<small>Pago único · sin mensualidades</small></div>
+        <a class="btn btn-gold" data-link="plugins" href="https://lifecity-plugins.netlify.app/" target="_blank" rel="noopener">Adquirir el curso ↗</a>
+        <span class="tiny">🔒 Pago por Hotmart · garantía de 30 días</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MCP: REQUISITO ══════════ -->
+<section id="mcp">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">02 · Requisito · Claude MCP para Revit</span>
+        <h2>Conecta Claude a tu Revit</h2>
+      </div>
+      <p>El MCP de Life City es el puente entre Claude y Revit. Se instala una vez y desde ahí tus plugins y skills trabajan con tu modelo abierto.</p>
+    </div>
+
+    <div class="ben reveal">
+      <div class="b"><b>Habla con tu modelo</b><p>Pregunta, filtra y modifica elementos y parámetros escribiendo en español, sin buscar comandos.</p></div>
+      <div class="b"><b>5 modelos a la vez</b><p>Torres, disciplinas y vínculos abiertos al mismo tiempo; Claude trabaja en el que le indiques.</p></div>
+      <div class="b"><b>Horas que vuelven</b><p>Tablas de cantidades, etiquetado y documentación repetitiva en minutos, no en días.</p></div>
+      <div class="b"><b>Skills de coordinación</b><p>CAD a MEP, paquete de detalle por baño, bajantes, codos 2×45°, Yee 45° y offsets de conduit.</p></div>
+      <div class="b"><b>Tú apruebas</b><p>Claude pide confirmación antes de cambios masivos y todo se deshace con Ctrl+Z.</p></div>
+      <div class="b"><b>Solo en tu equipo</b><p>El puente escucha únicamente en 127.0.0.1: nadie de afuera envía comandos a tu modelo.</p></div>
+    </div>
+
+    <div class="combo-h reveal"><span class="eyebrow green">MCP + plugins</span><h3>Juntos rinden más</h3></div>
+    <div class="combos reveal">
+      <article class="combo">
+        <div class="pair"><span>MCP</span>+<img src="https://lifecity-plugins.netlify.app/assets/landx-icon.svg" alt="" width="34" height="34" loading="lazy"><span>LandX</span></div>
+        <p>LandX trae el lote, el catastro y la masa POT al modelo. Con el MCP le pides a Claude que revise áreas, alturas e índices sobre esa masa y te los entregue en una tabla.</p>
+      </article>
+      <article class="combo">
+        <div class="pair"><span>MCP</span>+<img src="https://lifecity-plugins.netlify.app/assets/clash-resolver-logo.svg" alt="" width="34" height="34" loading="lazy"><span>Clash Resolver</span></div>
+        <p>Clash Resolver te dice qué interferencia resolver primero. Con el MCP y las skills, Claude modela la solución aprobada en tu Revit: desvíos, codos y conexiones.</p>
+      </article>
+      <article class="combo">
+        <div class="pair"><span>MCP</span>+<img src="https://lifecity-plugins.netlify.app/assets/disenador-ia-logo.svg" alt="" width="34" height="34" loading="lazy"><span>Diseñador IA</span></div>
+        <p>El Diseñador te da 3 opciones por paso. Con el MCP, Claude documenta la que elijas: cantidades, etiquetas y planos listos para coordinar.</p>
+      </article>
+    </div>
+
+    <div class="inst reveal" id="inst">
+      <div class="inst-h">
+        <div><span class="eyebrow">Instalación breve</span><h3>Tres pasos, unos 10 minutos</h3></div>
+        <span class="inst-prog" id="inst-prog">0 de 3</span>
+      </div>
+      <ol class="inst-steps" id="inst-steps">
+        <li data-s="0">
+          <label class="chk"><input type="checkbox"> Hecho</label>
+          <span class="n">1</span><b>Instala el puente</b>
+          <p>Ejecuta <code>LifeCityMCP_Revit_Setup</code>. Necesitas Revit 2024–2026, Claude Desktop y Node.js 20. ¿No lo tienes? Pídelo a <a href="mailto:proyectos@lifecity.com.co?subject=Instalador%20Claude%20MCP%20para%20Revit">proyectos@lifecity.com.co</a>.</p>
+        </li>
+        <li data-s="1">
+          <label class="chk"><input type="checkbox"> Hecho</label>
+          <span class="n">2</span><b>Conecta Claude Desktop</b>
+          <p>Configuración → Desarrollador → Editar configuración. Pega el bloque, guarda y reinicia Claude.</p>
+          <button class="btn btn-ghost cp" type="button" id="cp-cfg">Copiar configuración</button>
+        </li>
+        <li data-s="2">
+          <label class="chk"><input type="checkbox"> Hecho</label>
+          <span class="n">3</span><b>Abre Revit y prueba</b>
+          <p>Pestaña <b>Life City BIM → Claude MCP</b>. Luego pregúntale a Claude: <i>«¿Qué modelo de Revit tengo abierto?»</i></p>
+        </li>
+      </ol>
+      <div class="inst-f">
+        <a class="btn btn-ghost" data-link="guiaMcp" href="https://proyectos-lifecity.github.io/lifecity-bim-tab/guia/Guia-Instalacion-LifeCity-MCP.pdf" target="_blank" rel="noopener">Guía completa (PDF) ↗</a>
+        <a class="btn btn-ghost" href="mailto:proyectos@lifecity.com.co?subject=Soporte%20instalaci%C3%B3n%20Claude%20MCP%20para%20Revit">Soporte</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ══════════ RECORRIDO 4D (scroll horizontal) ══════════ -->
 <div class="h4d" id="coordinar">
@@ -595,21 +747,6 @@ footer{padding-block:56px 36px; background:var(--bg2)}
 
     <div class="eco reveal">
       <article class="card w3 hl">
-        <div class="ico">MCP</div>
-        <span class="eyebrow">El núcleo</span>
-        <h3>Claude MCP para Revit</h3>
-        <p>Habla con tu modelo. Claude lee, consulta y modela en Revit a través del puente Life City.</p>
-        <ul>
-          <li>Hasta 5 modelos abiertos a la vez (puertos 5005–5009)</li>
-          <li>Consultas, parámetros, selección y filtros por chat</li>
-          <li>Tablas de cantidades y etiquetado automático</li>
-          <li>Ejecución de Dynamo, comandos de Revit y flujos guardados</li>
-          <li>Todo cambio se deshace con Ctrl+Z · solo escucha en 127.0.0.1</li>
-        </ul>
-        <div class="btns"><a class="btn btn-gold" href="#mcp">Ver cómo instalarlo ↓</a></div>
-      </article>
-
-      <article class="card w3">
         <div class="ico">HUB</div>
         <span class="eyebrow">Herramienta</span>
         <h3>BIM Hub Visor</h3>
@@ -647,7 +784,7 @@ footer{padding-block:56px 36px; background:var(--bg2)}
         <div class="chips"><span class="chip">Clashes</span><span class="chip">Codos 90→2×45</span><span class="chip">Yee 45°</span><span class="chip">Conectores</span><span class="chip">Conduit offset</span></div>
       </article>
 
-      <article class="card w3">
+      <article class="card w6" style="order:1">
         <div class="ico">IA</div>
         <span class="eyebrow">Diseño con IA</span>
         <h3>Diseñador con IA</h3>
@@ -660,7 +797,7 @@ footer{padding-block:56px 36px; background:var(--bg2)}
         <div class="btns"><a class="btn btn-ghost" data-link="plugins" href="https://lifecity-plugins.netlify.app/" target="_blank" rel="noopener">Ver Diseñador con IA ↗</a></div>
       </article>
 
-      <article class="card w3">
+      <article class="card w3" style="order:-1">
         <div class="ico">4D</div>
         <span class="eyebrow">Herramienta</span>
         <h3>Editor 4D</h3>
@@ -668,69 +805,6 @@ footer{padding-block:56px 36px; background:var(--bg2)}
         <ul><li>Planeado vs. real</li><li>Ruta crítica resaltada</li><li>Para residentes, interventoría y coordinación</li></ul>
         <div class="btns"><a class="btn btn-ghost" data-link="editor4d" href="https://baronaarchitect-collab.github.io/4d-lc-editor/" target="_blank" rel="noopener">Abrir Editor 4D ↗</a></div>
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ PLUGINS ══════════ -->
-<section id="plugins">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <span class="eyebrow green">Plugins para Revit 2024–2027</span>
-        <h2>Tres plugins, un flujo</h2>
-      </div>
-      <p>LandX, Clash Resolver y Diseñador con IA. Toda la información, precios y descargas en la landing de plugins.</p>
-    </div>
-    <div class="plugs reveal">
-      <a class="plug" data-link="plugins" href="https://lifecity-plugins.netlify.app/" target="_blank" rel="noopener">
-        <img src="https://lifecity-plugins.netlify.app/assets/landx-icon.svg" alt="" width="54" height="54" loading="lazy">
-        <span class="scope">Exclusivo Cali</span>
-        <h3>LandX</h3>
-        <p>De la foto de la valla al lote, el catastro y la masa normativa POT dentro de tu modelo.</p>
-        <span class="go">Ver LandX ↗</span>
-      </a>
-      <a class="plug" data-link="plugins" href="https://lifecity-plugins.netlify.app/" target="_blank" rel="noopener">
-        <img src="https://lifecity-plugins.netlify.app/assets/clash-resolver-logo.svg" alt="" width="54" height="54" loading="lazy">
-        <span class="scope">Todas las ciudades</span>
-        <h3>Clash Resolver</h3>
-        <p>Detecta interferencias MEP contra estructura y vínculos, y la IA te dice cuál resolver primero y cómo.</p>
-        <span class="go">Ver Clash Resolver ↗</span>
-      </a>
-      <a class="plug" data-link="plugins" href="https://lifecity-plugins.netlify.app/" target="_blank" rel="noopener">
-        <img src="https://lifecity-plugins.netlify.app/assets/disenador-ia-logo.svg" alt="" width="54" height="54" loading="lazy">
-        <span class="scope">Todas las ciudades</span>
-        <h3>Diseñador con IA</h3>
-        <p>Del suelo de masa a la planta amoblada: 3 opciones por paso y modelado con objetos nativos de Revit.</p>
-        <span class="go">Ver Diseñador ↗</span>
-      </a>
-    </div>
-    <div class="plug-foot reveal">
-      <p>Paquete completo: <b>USD 300, pago único</b> · garantía de 30 días · pago por Hotmart.</p>
-      <a class="btn btn-gold" data-link="plugins" href="https://lifecity-plugins.netlify.app/" target="_blank" rel="noopener">Ver los 3 plugins ↗</a>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ SOP: INSTALACIÓN DEL MCP ══════════ -->
-<section id="mcp">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <span class="eyebrow">SOP · Procedimiento</span>
-        <h2>Instalación del Claude MCP para Revit</h2>
-      </div>
-      <p>Siete pasos, unos 15 minutos. Marca cada paso al terminarlo: tu avance queda guardado en este navegador.</p>
-    </div>
-
-    <div class="sop reveal">
-      <nav class="sop-nav" id="sop-nav" role="tablist" aria-label="Pasos de instalación"></nav>
-      <div class="sop-pane" id="sop-pane" role="tabpanel"></div>
-    </div>
-
-    <div class="sop-extra">
-      <a class="btn btn-ghost" data-link="guiaMcp" href="https://proyectos-lifecity.github.io/lifecity-bim-tab/guia/Guia-Instalacion-LifeCity-MCP.pdf" target="_blank" rel="noopener">Guía de instalación (PDF) ↗</a>
-      <a class="btn btn-ghost" href="mailto:proyectos@lifecity.com.co?subject=Soporte%20instalaci%C3%B3n%20Claude%20MCP%20para%20Revit">Soporte por correo</a>
     </div>
   </div>
 </section>
@@ -754,7 +828,7 @@ footer{padding-block:56px 36px; background:var(--bg2)}
           <span class="eyebrow">Caso destacado · con 4D</span>
           <h3>Calma Haven</h3>
           <p>Coordinación de todas las redes MEP del proyecto y simulación 4D de las disciplinas hidrosanitaria y eléctrica, enlazadas al cronograma de obra.</p>
-          <div class="stats"><div><b>6</b><span>Modelos</span></div><div><b>102</b><span>Planos</span></div><div><b>2</b><span>Sim. 4D</span></div></div>
+          <div class="stats"><div><b>6</b><span>Modelos</span></div><div><b>102</b><span>Planos</span></div><div><b>3</b><span>Sim. 4D</span></div></div>
           <div class="chips"><span class="chip">Hidrosanitario</span><span class="chip">Eléctrico</span><span class="chip">HVAC</span><span class="chip">GLP</span><span class="chip">Comunicaciones</span></div>
         </div>
         <div class="pp-wins">
@@ -765,11 +839,13 @@ footer{padding-block:56px 36px; background:var(--bg2)}
           <div class="win" data-win>
             <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span>
               <span class="win-tabs" role="group" aria-label="Simulación 4D">
-                <button type="button" aria-pressed="true" data-tab="https://lc-calma-heaven-hs-4d.netlify.app/">4D Hidrosanitario</button>
-                <button type="button" aria-pressed="false" data-tab="https://lc-calma-heaven-ele-4d.netlify.app/">4D Eléctrico</button>
+                <button type="button" aria-pressed="true" data-tab="https://claude.ai/artifact/V3n4r6wmXZdyU6q7R6akXP" data-name="Simulación 4D · Hidrosanitario">4D Hidrosanitario</button>
+                <button type="button" aria-pressed="false" data-tab="https://claude.ai/artifact/JNvAQm5DBHRLj16ZQ5P99a" data-name="Simulación 4D · Eléctrico">4D Eléctrico</button>
+                <button type="button" aria-pressed="false" data-tab="https://claude.ai/artifact/CFBYmvrPR9zayMPNVsqQwi" data-name="Simulación 4D · General">4D General</button>
               </span>
               <span class="win-url" data-url></span><a data-open target="_blank" rel="noopener">Abrir ↗</a></div>
-            <div class="win-body" data-src="https://lc-calma-heaven-hs-4d.netlify.app/" data-title="Simulación 4D · Calma Haven"></div>
+            <!-- Artefactos de Claude: claude.ai no permite incrustarlos (frame-ancestors), así que se abren en pestaña nueva -->
+            <div class="win-body" data-noembed data-src="https://claude.ai/artifact/V3n4r6wmXZdyU6q7R6akXP" data-title="Simulación 4D · Hidrosanitario"></div>
           </div>
         </div>
       </article>
@@ -813,7 +889,7 @@ footer{padding-block:56px 36px; background:var(--bg2)}
           <span class="eyebrow">Próximos proyectos</span>
           <h3>Abriremos 3 plazas de coordinación</h3>
         </div>
-        <p>Abriremos plazas para la Coordinación BIM Total de 3 proyectos. Tienen derecho a postularse quienes ya hayan instalado los complementos.</p>
+        <p>Abriremos plazas para la Coordinación BIM Total de 3 proyectos. Tienen derecho a postularse quienes tengan el curso Life City BIM Management Hub y el MCP instalado.</p>
       </div>
       <div class="plazas">
         <div class="plaza"><span class="st">Próximamente</span><span class="n">01</span><h4>Plaza 1</h4><p>Coordinación BIM Total de un proyecto, con su modelo federado en el BIM Hub Visor.</p></div>
@@ -822,13 +898,17 @@ footer{padding-block:56px 36px; background:var(--bg2)}
       </div>
       <div class="req" id="req">
         <div>
-          <b id="req-t">Requisito: instala los complementos</b>
-          <p id="req-p">Completa los pasos del SOP de instalación del MCP para poder postular tu proyecto.</p>
+          <b id="req-t">Requisitos para postular tu proyecto</b>
+          <ul class="req-list">
+            <li id="req-c"><label class="chk"><input type="checkbox" id="req-curso"> Tengo el curso Life City BIM Management Hub</label>
+              <a class="req-go-link" id="req-curso-go" data-link="plugins" href="https://lifecity-plugins.netlify.app/" target="_blank" rel="noopener">Adquirir el curso ↗</a></li>
+            <li id="req-i"><span class="mk" aria-hidden="true"></span><span id="req-i-t">Claude MCP para Revit instalado</span>
+              <a class="req-go-link" href="#mcp" id="req-sop">Instalar ↑</a></li>
+          </ul>
           <div class="meter"><i id="req-m"></i></div>
         </div>
         <div class="btns" style="margin:0;padding:0">
-          <a class="btn btn-ghost" href="#mcp" id="req-sop">Ir al SOP ↑</a>
-          <a class="btn btn-gold" id="req-go" aria-disabled="true" href="mailto:proyectos@lifecity.com.co?subject=Postulaci%C3%B3n%20a%20plaza%20de%20Coordinaci%C3%B3n%20BIM%20Total&body=Proyecto%3A%20%0ACiudad%3A%20%0A%C3%81rea%20(m2)%3A%20%0ADisciplinas%3A%20%0AYa%20instal%C3%A9%20los%20complementos%3A%20S%C3%AD">Postular mi proyecto</a>
+          <a class="btn btn-gold" id="req-go" aria-disabled="true" href="mailto:proyectos@lifecity.com.co?subject=Postulaci%C3%B3n%20a%20plaza%20de%20Coordinaci%C3%B3n%20BIM%20Total&body=Proyecto%3A%20%0ACiudad%3A%20%0A%C3%81rea%20(m2)%3A%20%0ADisciplinas%3A%20%0ATengo%20el%20curso%20y%20el%20MCP%20instalado%3A%20S%C3%AD">Postular mi proyecto</a>
         </div>
       </div>
     </div>
@@ -846,10 +926,10 @@ footer{padding-block:56px 36px; background:var(--bg2)}
         <p style="color:var(--muted);font-size:13.5px;max-width:40ch;margin-top:14px">Instala los complementos y prepara tu obra para la Coordinación BIM Total. Manejamos tus proyectos con estándares de talla mundial.</p>
       </div>
       <div class="f-links">
+        <a href="#plugins">Plugins</a>
+        <a href="#mcp">Claude MCP</a>
         <a href="#coordinar">Coordinar</a>
         <a href="#ecosistema">Ecosistema</a>
-        <a href="#plugins">Plugins</a>
-        <a href="#mcp">Instalar MCP</a>
         <a href="#proyectos">Proyectos</a>
         <a data-link="coordinacion" href="https://www.lifecity.com.co/coordinacion-bim/" target="_blank" rel="noopener">Coordinación BIM</a>
       </div>
@@ -941,7 +1021,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") { cerrarDrop
 const drawer = $("#drawer"), burger = $("#burger");
 drawer.innerHTML = ["mision","vision","valores"].map(k =>
     `<button type="button" data-k="${k}">${esc(ABOUT[k].tag === "ADN de Life City" ? "Valores" : ABOUT[k].tag)} ▾</button><div class="sub" data-sub="${k}" hidden></div>`).join("") +
-  [["#coordinar","Coordinar"],["#ecosistema","Ecosistema"],["#plugins","Plugins"],["#mcp","Instalar MCP"],["#proyectos","Proyectos"]]
+  [["#plugins","Plugins"],["#mcp","Claude MCP"],["#coordinar","Coordinar"],["#ecosistema","Ecosistema"],["#proyectos","Proyectos"]]
     .map(([h,t]) => `<a href="${h}">${t}</a>`).join("");
 drawer.addEventListener("click", e => {
   const b = e.target.closest("button[data-k]");
@@ -1064,7 +1144,7 @@ $$(".seg button").forEach(b => b.addEventListener("click", () => {
 }));
 mostrar(0);
 
-/* ── SOP de instalación del MCP ── */
+/* ── Instalación breve del MCP (3 pasos; el avance queda en este navegador) ── */
 const CFG = `{
   "mcpServers": {
     "revit-claude": {
@@ -1073,82 +1153,47 @@ const CFG = `{
     }
   }
 }`;
-const PASOS = [
-  { t:"Requisitos", h:"Antes de empezar", html:`
-    <p>Verifica que el equipo tenga todo esto instalado:</p>
-    <ul>
-      <li>Windows 10 u 11 de 64 bits.</li>
-      <li>Autodesk Revit 2024, 2025 o 2026.</li>
-      <li><b>Claude Desktop</b> con tu cuenta de Claude (<code>claude.ai/download</code>).</li>
-      <li><b>Node.js 20 LTS</b> o superior, en <code>C:\\Program Files\\nodejs\\</code>.</li>
-    </ul>
-    <div class="callout">Cierra Revit antes de instalar. El instalador copia el add-in en la carpeta de complementos de cada versión.</div>` },
-  { t:"Instalar el puente", h:"Instala el puente Life City MCP", html:`
-    <p>El instalador deja dos piezas en tu equipo:</p>
-    <ol>
-      <li>El add-in <b>LifeCity MCP Bridge</b> en Revit (pestaña <b>Life City BIM</b>, panel <b>Claude MCP</b>).</li>
-      <li>El servidor MCP <code>revit-claude</code> en <code>C:\\RevitMcpClaude\\mcp-server\\</code>.</li>
-    </ol>
-    <p>Ejecuta <code>LifeCityMCP_Revit_Setup_1.0.0.exe</code>, acepta la ruta por defecto y marca las versiones de Revit que usas.</p>
-    <div class="callout g">¿No tienes el instalador? Escríbenos a <code>proyectos@lifecity.com.co</code> y te lo enviamos con tu licencia.</div>` },
-  { t:"Conectar Claude", h:"Conecta Claude Desktop al MCP", html:`
-    <ol>
-      <li>En Claude Desktop abre <b>Configuración → Desarrollador → Editar configuración</b>.</li>
-      <li>Se abre <code>claude_desktop_config.json</code>. Pega este bloque (o agrega <code>revit-claude</code> dentro de tu <code>mcpServers</code> existente):</li>
-    </ol>
-    <div class="code"><button class="btn btn-ghost cp" type="button" data-copy="cfg">Copiar</button><pre>${esc(CFG)}</pre></div>
-    <ol start="3"><li>Guarda el archivo y <b>cierra Claude Desktop por completo</b> (también desde la bandeja del sistema). Vuelve a abrirlo.</li></ol>` },
-  { t:"Abrir Revit", h:"Activa el puente en Revit", html:`
-    <ol>
-      <li>Abre Revit y el modelo con el que vas a trabajar.</li>
-      <li>Ve a la pestaña <b>Life City BIM → Claude MCP</b> e inicia el puente.</li>
-      <li>El primer Revit abre el puerto <code>5005</code>. Cada Revit adicional toma el siguiente libre, hasta <code>5009</code>.</li>
-    </ol>
-    <div class="callout">El puente solo escucha en <code>127.0.0.1</code>: nadie fuera de tu equipo puede enviar comandos a tu modelo.</div>` },
-  { t:"Verificar", h:"Prueba la conexión", html:`
-    <p>En Claude Desktop, abre un chat nuevo. En el ícono de herramientas debe aparecer <b>revit-claude</b>. Escribe:</p>
-    <div class="code"><button class="btn btn-ghost cp" type="button" data-copy="t1">Copiar</button><pre>¿Qué modelo de Revit tengo abierto y cuántos niveles tiene?</pre></div>
-    <p>Claude usa <code>revit_health</code> y <code>revit_project_state</code> y te responde con el nombre del modelo. Si contesta, la instalación está lista.</p>
-    <div class="callout">Si no aparece la herramienta: revisa que la ruta del JSON exista, que Node.js esté instalado y reinicia Claude Desktop.</div>` },
-  { t:"Varios modelos", h:"Trabaja con varios modelos a la vez", html:`
-    <p>Con hasta 5 Revit abiertos (torres, disciplinas, vínculos), pide a Claude que liste las sesiones y diga en cuál trabajar:</p>
-    <div class="code"><button class="btn btn-ghost cp" type="button" data-copy="t2">Copiar</button><pre>Lista las sesiones de Revit abiertas y trabaja en el modelo hidrosanitario.</pre></div>
-    <ul>
-      <li>Claude confirma el modelo con <code>revit_health</code> antes de escribir.</li>
-      <li>Pide confirmación antes de cambios masivos o destructivos.</li>
-      <li>Todo cambio se deshace con <b>Ctrl+Z</b> en Revit.</li>
-    </ul>` },
-  { t:"Skills (opcional)", h:"Activa las skills de Life City", html:`
-    <p>Las skills enseñan a Claude los flujos de Life City: CAD a MEP, paquete de detalle, resolución de interferencias, bajantes, codos 90→2×45 y más.</p>
-    <ol>
-      <li><b>En Claude Desktop:</b> agrega las skills de Life City a tu cuenta; Claude las usa cuando las necesita.</li>
-      <li><b>Dentro de Revit 2025/2026:</b> botón <b>Skills Claude</b> en la pestaña Life City BIM → pega tu API key → <b>Conectar MCP</b> → marca las skills y escribe.</li>
-    </ol>
-    <div class="callout">La API key se guarda cifrada en tu equipo. El consumo se factura a esa cuenta de API, no a la suscripción de claude.ai.</div>` }
-];
-const COPIAS = { cfg: CFG, t1: "¿Qué modelo de Revit tengo abierto y cuántos niveles tiene?", t2: "Lista las sesiones de Revit abiertas y trabaja en el modelo hidrosanitario." };
-const SOP_KEY = "lc_sop_mcp_hecho";
-let hechos = new Set((store.get(SOP_KEY) || "").split(",").filter(Boolean).map(Number)), paso = 0;
-function pintarNav() {
-  $("#sop-nav").innerHTML = PASOS.map((s,i) =>
-    `<button type="button" role="tab" aria-selected="${i === paso}" class="${hechos.has(i) ? "done" : ""}" data-p="${i}">
-       <span class="k">${hechos.has(i) ? "✓" : i+1}</span><span class="t">${esc(s.t)}</span></button>`).join("") +
-    `<div class="sop-prog">${hechos.size} de ${PASOS.length} pasos<i><b style="width:${hechos.size / PASOS.length * 100}%"></b></i></div>`;
+const INST_KEY = "lc_mcp_instalado", CURSO_KEY = "lc_curso_adquirido";
+const N_PASOS = 3;
+let hechos = new Set((store.get(INST_KEY) || "").split(",").filter(Boolean).map(Number).filter(i => i < N_PASOS));
+let curso = store.get(CURSO_KEY) === "1";
+function pintarInst() {
+  $$("#inst-steps li").forEach(li => {
+    const i = +li.dataset.s, on = hechos.has(i);
+    li.classList.toggle("done", on);
+    li.querySelector("input").checked = on;
+    li.querySelector(".n").textContent = on ? "✓" : i + 1;
+  });
+  $("#inst-prog").textContent = hechos.size === N_PASOS ? "✓ MCP instalado" : hechos.size + " de " + N_PASOS;
+  $("#inst").classList.toggle("ok", hechos.size === N_PASOS);
   actualizarReq();
 }
+$("#inst-steps").addEventListener("change", e => {
+  const li = e.target.closest("li"); if (!li) return;
+  e.target.checked ? hechos.add(+li.dataset.s) : hechos.delete(+li.dataset.s);
+  store.set(INST_KEY, [...hechos].join(",")); pintarInst();
+});
+$("#cp-cfg").addEventListener("click", async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(CFG); b.textContent = "Copiado ✓"; }
+  catch (err) { prompt("Copia esta configuración:", CFG); }
+  setTimeout(() => b.textContent = "Copiar configuración", 1800);
+});
 
-/* ── plazas: el requisito es haber instalado los complementos (pasos 1–5 del SOP; 6 y 7 son de uso) ── */
-const REQ_PASOS = [0, 1, 2, 3, 4];
+/* ── plazas: requisitos = tener el curso (con los plugins) y el MCP instalado ── */
+$("#req-curso").addEventListener("change", e => { curso = e.target.checked; store.set(CURSO_KEY, curso ? "1" : "0"); actualizarReq(); });
 function actualizarReq() {
-  const n = REQ_PASOS.filter(i => hechos.has(i)).length, ok = n === REQ_PASOS.length;
+  const mcp = hechos.size === N_PASOS, ok = curso && mcp;
+  $("#req-curso").checked = curso;
+  $("#req-c").classList.toggle("ok", curso);
+  $("#req-i").classList.toggle("ok", mcp);
+  $("#req-i-t").textContent = mcp ? "Claude MCP para Revit instalado" : "Claude MCP para Revit instalado (" + hechos.size + " de " + N_PASOS + " pasos)";
   $("#req").classList.toggle("ok", ok);
-  $("#req-m").style.width = (n / REQ_PASOS.length * 100) + "%";
-  $("#req-t").textContent = ok ? "✓ Complementos instalados: ya puedes postularte" : `Requisito: instala los complementos (${n} de ${REQ_PASOS.length})`;
-  $("#req-p").textContent = ok
-    ? "Cuéntanos de tu proyecto. Revisamos cada postulación y asignamos las 3 plazas."
-    : "Completa la instalación del MCP (pasos 1 a 5 del SOP) para poder postular tu proyecto.";
+  $("#req-m").style.width = ((curso ? 1 : 0) + hechos.size / N_PASOS) / 2 * 100 + "%";
+  $("#req-t").textContent = ok ? "✓ Cumples los requisitos: ya puedes postularte" : "Requisitos para postular tu proyecto";
   $("#req-go").setAttribute("aria-disabled", ok ? "false" : "true");
-  $("#req-sop").hidden = ok;
+  $("#req-curso-go").hidden = curso;
+  $("#req-sop").hidden = mcp;
 }
 
 /* ── ventanas del BIM Hub Visor y de las simulaciones 4D (se cargan al pedirlo) ── */
@@ -1157,6 +1202,12 @@ $$("[data-win]").forEach(win => {
   const vid = VITRINAS[body.dataset.vitrina];
   if (vid) body.dataset.src = new URL(LINKS.visor).origin + "/v/" + encodeURIComponent(vid);
   function placeholder() {
+    if (body.hasAttribute("data-noembed")) {
+      body.innerHTML = `<div class="win-load"><span class="k">Calma Haven · ${esc(body.dataset.title)}</span>
+        <a class="btn btn-gold" href="${esc(body.dataset.src)}" target="_blank" rel="noopener">Ver la simulación 4D ↗</a>
+        <small>El cronograma de obra sobre el modelo, semana a semana. Se abre como artefacto de Claude en una pestaña nueva.</small></div>`;
+      return;
+    }
     body.innerHTML = `<div class="win-load"><span class="k">${esc(body.dataset.title)}</span>
       <button class="btn btn-gold" type="button">${vid ? "Ver el modelo 3D" : "Cargar vista en vivo"}</button>
       <small>${vid ? "Sin iniciar sesión: gira el modelo y prende o apaga cada disciplina." : "Si el proyecto pide acceso, ábrelo en una pestaña nueva e inicia sesión."}</small></div>`;
@@ -1172,38 +1223,14 @@ $$("[data-win]").forEach(win => {
   win.querySelectorAll("[data-tab]").forEach(t => t.addEventListener("click", () => {
     win.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-pressed", x === t));
     const cargado = !!body.querySelector("iframe");
-    body.dataset.src = t.dataset.tab; pintar();
+    body.dataset.src = t.dataset.tab;
+    if (t.dataset.name) body.dataset.title = t.dataset.name;
+    pintar();
     if (cargado) body.querySelector("button").click();
   }));
   pintar();
 });
-function pintarPaso() {
-  const s = PASOS[paso];
-  $("#sop-pane").innerHTML = `<span class="eyebrow">Paso ${paso+1} de ${PASOS.length}</span><h3>${esc(s.h)}</h3>${s.html}
-    <div class="sop-foot">
-      <label class="chk"><input type="checkbox" id="sop-ok" ${hechos.has(paso) ? "checked" : ""}> Paso completado</label>
-      <div class="btns" style="margin:0;padding:0">
-        ${paso > 0 ? `<button class="btn btn-ghost" type="button" data-go="-1">← Anterior</button>` : ""}
-        ${paso < PASOS.length - 1 ? `<button class="btn btn-gold" type="button" data-go="1">Siguiente →</button>` :
-          `<a class="btn btn-gold" data-link="visor" href="${LINKS.visor}" target="_blank" rel="noopener">Listo · abrir BIM Hub ↗</a>`}
-      </div>
-    </div>`;
-  pintarNav();
-}
-$("#sop-nav").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) { paso = +b.dataset.p; pintarPaso(); } });
-$("#sop-pane").addEventListener("click", async e => {
-  const g = e.target.closest("[data-go]");
-  if (g) { if (+g.dataset.go > 0) { hechos.add(paso); store.set(SOP_KEY, [...hechos].join(",")); } paso += +g.dataset.go; pintarPaso(); return; }
-  const c = e.target.closest("[data-copy]");
-  if (c) { try { await navigator.clipboard.writeText(COPIAS[c.dataset.copy]); c.textContent = "Copiado ✓"; } catch (err) { c.textContent = "Selecciona y copia"; }
-    setTimeout(() => c.textContent = "Copiar", 1800); }
-});
-$("#sop-pane").addEventListener("change", e => {
-  if (e.target.id !== "sop-ok") return;
-  e.target.checked ? hechos.add(paso) : hechos.delete(paso);
-  store.set(SOP_KEY, [...hechos].join(",")); pintarNav();
-});
-pintarPaso();
+pintarInst();
 </script>
 </body>
 </html>
