@@ -58,7 +58,7 @@ header{position:sticky; top:0; z-index:60; background:rgba(10,17,13,.9); backdro
 .brand-txt{font-family:var(--cond); font-weight:900; font-size:19px; letter-spacing:.06em; line-height:1}
 .brand-sub{display:block; font-family:var(--sans); font-weight:400; font-size:9.5px; letter-spacing:.22em; color:var(--muted); margin-top:3px}
 .tabs{display:flex; align-items:stretch; height:100%; gap:2px}
-.tab{position:relative; display:flex; align-items:center; padding:0 13px; font-family:var(--cond); font-weight:700; font-size:14px;
+.tab{position:relative; display:flex; align-items:center; white-space:nowrap; padding:0 13px; font-family:var(--cond); font-weight:700; font-size:14px;
   letter-spacing:.14em; text-transform:uppercase; color:var(--muted); text-decoration:none; background:none; border:none; cursor:pointer}
 .tab:hover,.tab[aria-expanded="true"]{color:var(--gold-lt)}
 .tab::after{content:''; position:absolute; left:13px; right:13px; bottom:-1px; height:2px; background:var(--gold); transform:scaleX(0); transition:transform .2s}
@@ -291,6 +291,65 @@ section{padding-block:96px; border-bottom:1px solid var(--border)}
 .chk{display:flex; align-items:center; gap:10px; cursor:pointer; font-family:var(--cond); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:13.5px; color:var(--soft)}
 .chk input{width:18px; height:18px; accent-color:var(--green-lt)}
 .inst-f{display:flex; gap:12px; flex-wrap:wrap; margin-top:20px}
+/* MCP: automatizaciones, datos, paquete de software */
+.auto{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border-g); border:1px solid var(--border-g)}
+@media(max-width:1000px){.auto{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.auto{grid-template-columns:1fr}}
+.auto .a{background:var(--bg2); padding:24px 22px 22px; display:flex; flex-direction:column; gap:10px}
+.auto .k{font-family:var(--cond); font-weight:900; font-size:34px; line-height:1; color:var(--gold)}
+.auto h3{font-size:23px}
+.auto ul{list-style:none; padding:0; margin:0; display:grid; gap:6px}
+.auto li{font-size:14px; color:var(--soft); padding-left:18px; position:relative}
+.auto li::before{content:'→'; position:absolute; left:0; color:var(--gold)}
+.facts{display:flex; flex-wrap:wrap; gap:8px 22px; padding:14px 2px 0; font-family:var(--cond); font-weight:700; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+.facts span::before{content:'●'; color:var(--green-lt); margin-right:8px; font-size:9px; vertical-align:middle}
+.pack{display:grid; grid-template-columns:1fr 1.15fr; gap:0; margin:40px 0 22px; border:1px solid var(--green-lt); background:linear-gradient(135deg,rgba(61,122,78,.22),var(--bg2) 65%)}
+@media(max-width:900px){.pack{grid-template-columns:1fr}}
+.pack-l{padding:28px 28px 26px; display:flex; flex-direction:column; gap:10px}
+.pack-l h3{font-size:clamp(24px,2.8vw,34px)}
+.pack-l p{color:var(--soft); font-size:15px}
+.pack-r{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border-g); border-left:1px solid var(--border-g)}
+@media(max-width:900px){.pack-r{border-left:none; border-top:1px solid var(--border-g)}}
+@media(max-width:560px){.pack-r{grid-template-columns:1fr}}
+.pack-r li{background:var(--bg2); padding:18px 18px 16px; display:flex; flex-direction:column; gap:4px}
+.pack-r b{font-family:var(--cond); font-weight:800; font-size:17px; text-transform:uppercase; color:var(--gold-lt)}
+.pack-r span{font-size:13.5px; color:var(--soft)}
+#mcp .combos{margin-bottom:0}
+#mcp .combo{padding:20px 20px; gap:10px}
+#mcp .inst{margin-top:28px}
+/* franjas de llamado a la acción */
+.cta-sec{padding-block:48px; background:var(--bg2)}
+.cta-band{display:flex; justify-content:space-between; align-items:center; gap:24px 40px; flex-wrap:wrap; padding:34px 34px; border:1px solid var(--gold);
+  background:radial-gradient(600px 240px at 100% 0%,rgba(184,150,62,.22),transparent 60%),var(--surface)}
+@media(max-width:520px){.cta-band{padding:26px 18px}}
+.cta-band h3{font-size:clamp(28px,3.6vw,46px); margin-top:8px}
+.cta-band p{color:var(--soft); font-size:15.5px; margin-top:10px; max-width:52ch}
+.cta-band .btns{margin:0; padding:0}
+/* experiencia */
+.exp{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr); gap:48px; align-items:start}
+@media(max-width:900px){.exp{grid-template-columns:1fr; gap:28px}}
+.exp-foto{margin:0; position:relative; border:1px solid var(--border-g); overflow:hidden; position:sticky; top:calc(var(--nav-h) + 24px)}
+@media(max-width:900px){.exp-foto{position:relative; top:0; max-width:420px}}
+.exp-foto img{display:block; width:100%; height:auto; aspect-ratio:720/1068; object-fit:cover}
+.exp-foto figcaption{position:absolute; left:0; right:0; bottom:0; padding:40px 20px 18px; background:linear-gradient(transparent,rgba(10,17,13,.92))}
+.exp-foto b{display:block; font-family:var(--cond); font-weight:900; font-size:26px; text-transform:uppercase}
+.exp-foto span{font-family:var(--cond); font-weight:700; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-lt)}
+.exp-txt{display:flex; flex-direction:column; gap:18px; min-width:0}
+.exp-txt h2{font-size:clamp(34px,4.6vw,60px); margin-top:-6px}
+.exp-lead{color:var(--soft); font-size:17px; max-width:60ch}
+.exp-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border-g); border:1px solid var(--border-g)}
+@media(max-width:560px){.exp-stats{grid-template-columns:1fr}}
+.exp-stats div{background:var(--bg2); padding:16px 16px 14px}
+.exp-stats b{display:block; font-family:var(--cond); font-weight:900; font-size:32px; line-height:1; color:var(--gold)}
+.exp-stats span{font-size:13px; color:var(--muted)}
+.exp-list{list-style:none; padding:0; margin:0; display:grid; gap:0; border-top:1px solid var(--border-g)}
+.exp-list li{display:grid; grid-template-columns:74px 1fr; gap:14px; padding:12px 0; border-bottom:1px solid var(--border-g); font-size:14.5px; color:var(--soft)}
+.exp-list .y{font-family:var(--cond); font-weight:800; font-size:15px; letter-spacing:.08em; color:var(--gold)}
+.exp-list b{color:var(--text); font-weight:600}
+.exp-list i{color:var(--muted); font-style:normal}
+.exp-chips{margin-top:2px}
+.exp-txt .btns{margin-top:4px; padding:0}
+#plazas-sec{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
 /* curso (requisito) */
 .curso{display:grid; grid-template-columns:1fr 300px; margin-top:28px; border:1px solid var(--gold); background:linear-gradient(135deg,rgba(184,150,62,.18),var(--surface) 60%)}
 @media(max-width:820px){.curso{grid-template-columns:1fr}}
@@ -361,7 +420,7 @@ section{padding-block:96px; border-bottom:1px solid var(--border)}
 .win-load .k{font-family:var(--cond); font-weight:700; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted)}
 .win-load .btn{padding:12px 20px; font-size:13.5px}
 .win-load small{color:var(--muted); font-size:12px; max-width:40ch}
-@media(max-width:520px){.win-tabs button{padding:4px 7px; font-size:10.5px} .win-url{display:none}}
+@media(max-width:520px){.win-tabs button{padding:4px 7px; font-size:10.5px} .win-url{display:none} .win-bar{flex-wrap:wrap} .win-tabs{flex-wrap:wrap; order:3; width:100%}}
 
 /* próximos proyectos: plazas */
 .plazas-wrap{border:1px solid var(--gold); background:linear-gradient(135deg,rgba(184,150,62,.14),var(--bg2) 55%); padding:38px 34px}
@@ -411,7 +470,8 @@ footer{padding-block:56px 36px; background:var(--bg2)}
       <a class="tab" href="#plugins">Plugins</a>
       <a class="tab" href="#mcp">MCP</a>
       <a class="tab" href="#coordinar">Coordinar</a>
-      <a class="tab" href="#proyectos">Proyectos</a>
+      <a class="tab" href="#experiencia">Experiencia</a>
+      <a class="tab" href="#proyectos">Modelos 3D</a>
     </nav>
     <div style="display:flex; gap:10px; align-items:center">
       <a class="btn btn-gold btn-visor" data-link="visor" href="https://bim-hub-visor.lifecity.workers.dev/" target="_blank" rel="noopener" aria-label="Abrir BIM Hub Visor (pestaña nueva)"><span class="long">Abrir&nbsp;</span>BIM Hub Visor ↗</a>
@@ -436,8 +496,8 @@ footer{padding-block:56px 36px; background:var(--bg2)}
     <p class="lead">Claude conectado a Revit, los plugins de Life City y el BIM Hub Visor: tu modelo listo para coordinar todas las disciplinas antes de construir.</p>
     <div class="hero-row">
       <div class="hero-cta">
-        <a class="btn btn-gold" href="#plugins">Ver los complementos ↓</a>
-        <a class="btn btn-ghost" data-link="bimTotal" href="https://coordinacionbimtotal.netlify.app/" target="_blank" rel="noopener">Coordinación BIM Total ↗</a>
+        <a class="btn btn-gold" data-link="comprar" href="https://lifecity-plugins.netlify.app/" target="_blank" rel="noopener">Obtener el MCP ↗</a>
+        <a class="btn btn-ghost" href="#plugins">Ver los complementos ↓</a>
       </div>
       <nav class="mantra" aria-label="Los tres pasos">
         <a href="#plugins"><b>01</b><span>Instala los complementos</span></a>
@@ -485,55 +545,72 @@ footer{padding-block:56px 36px; background:var(--bg2)}
       <div class="curso-l">
         <span class="eyebrow">Requisito · El curso</span>
         <h3>Life City BIM Management Hub</h3>
-        <p>Los tres plugins vienen dentro del curso. Aprendes a usarlos con el método de Coordinación BIM Total de Life City, y quedas listo para coordinar tu propia obra.</p>
+        <p>El Claude MCP para Revit, los tres plugins y el método de Coordinación BIM Total vienen en el curso. Lo instalas, aprendes a usarlo y tu obra queda lista para coordinarse con nosotros.</p>
         <ul>
-          <li>LandX, Clash Resolver y Diseñador con IA incluidos</li>
+          <li>Claude MCP para Revit y las skills de Life City</li>
+          <li>LandX, Clash Resolver y Diseñador con IA</li>
           <li>El método de Coordinación BIM Total, paso a paso</li>
           <li>Te da derecho a postular tu proyecto a una de las <a href="#plazas">3 plazas de coordinación</a></li>
         </ul>
       </div>
       <div class="curso-r">
         <div class="precio">USD 300<small>Pago único · sin mensualidades</small></div>
-        <a class="btn btn-gold" data-link="plugins" href="https://lifecity-plugins.netlify.app/" target="_blank" rel="noopener">Adquirir el curso ↗</a>
+        <a class="btn btn-gold" data-link="comprar" href="https://lifecity-plugins.netlify.app/" target="_blank" rel="noopener">Obtener el MCP y los plugins ↗</a>
         <span class="tiny">🔒 Pago por Hotmart · garantía de 30 días</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══════════ MCP: REQUISITO ══════════ -->
+<!-- ══════════ MCP: EL PRODUCTO ══════════ -->
 <section id="mcp">
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <span class="eyebrow">02 · Requisito · Claude MCP para Revit</span>
-        <h2>Conecta Claude a tu Revit</h2>
+        <span class="eyebrow">02 · El producto · Claude MCP para Revit</span>
+        <h2>Automatiza Revit con Claude</h2>
       </div>
-      <p>El MCP de Life City es el puente entre Claude y Revit. Se instala una vez y desde ahí tus plugins y skills trabajan con tu modelo abierto.</p>
+      <p>El puente entre Claude y Revit, las skills de Life City y el software para coordinar tu obra con nosotros. Le escribes en español y Claude trabaja en tu modelo abierto.</p>
     </div>
 
-    <div class="ben reveal">
-      <div class="b"><b>Habla con tu modelo</b><p>Pregunta, filtra y modifica elementos y parámetros escribiendo en español, sin buscar comandos.</p></div>
-      <div class="b"><b>5 modelos a la vez</b><p>Torres, disciplinas y vínculos abiertos al mismo tiempo; Claude trabaja en el que le indiques.</p></div>
-      <div class="b"><b>Horas que vuelven</b><p>Tablas de cantidades, etiquetado y documentación repetitiva en minutos, no en días.</p></div>
-      <div class="b"><b>Skills de coordinación</b><p>CAD a MEP, paquete de detalle por baño, bajantes, codos 2×45°, Yee 45° y offsets de conduit.</p></div>
-      <div class="b"><b>Tú apruebas</b><p>Claude pide confirmación antes de cambios masivos y todo se deshace con Ctrl+Z.</p></div>
-      <div class="b"><b>Solo en tu equipo</b><p>El puente escucha únicamente en 127.0.0.1: nadie de afuera envía comandos a tu modelo.</p></div>
+    <div class="auto reveal">
+      <article class="a"><span class="k">01</span><h3>Niveles y elevaciones</h3>
+        <ul><li>Niveles por piso y NPT en una instrucción</li><li>Vistas de planta y cielo por nivel</li><li>Elevaciones y cortes generales</li></ul></article>
+      <article class="a"><span class="k">02</span><h3>Creación de planos</h3>
+        <ul><li>Plantillas de vista y numeración</li><li>Paquete por baño: callout, 2 cortes y 3D</li><li>Planos de pases MEP</li><li>Tablas de cantidades y etiquetas</li></ul></article>
+      <article class="a"><span class="k">03</span><h3>Modelado de tuberías</h3>
+        <ul><li>CAD a MEP: familias desde los bloques del DWG</li><li>Bajantes y ramales a cada aparato</li><li>Codos 90° → 2×45°, Yee 45° y pendientes</li><li>Conexión de equipos y conduit</li></ul></article>
+      <article class="a"><span class="k">04</span><h3>Liberación de interferencias</h3>
+        <ul><li>Clashes priorizados con Clash Resolver</li><li>Cada interferencia, una misión con aprobación</li><li>Desvíos y offsets de conduit verificados</li><li>Tú apruebas; todo se deshace con Ctrl+Z</li></ul></article>
+    </div>
+    <div class="facts reveal"><span>5 modelos abiertos a la vez</span><span>Revit 2024–2026</span><span>Solo en tu equipo (127.0.0.1)</span><span>Instrucciones en español</span></div>
+
+    <div class="pack reveal">
+      <div class="pack-l">
+        <span class="eyebrow green">Incluye el software para coordinar con Life City</span>
+        <h3>Tu obra entra al flujo de Coordinación BIM Total</h3>
+        <p>Con este software instalado publicas tu modelo, lo revisamos juntos en el visor y las soluciones se modelan en tu Revit.</p>
+      </div>
+      <ul class="pack-r">
+        <li><b>Claude MCP + Skills Claude</b><span>En Revit: Claude modela, documenta y resuelve.</span></li>
+        <li><b>Publicar BIM Hub</b><span>Plugin de Revit que sube IFC y planos al visor.</span></li>
+        <li><b>BIM Hub Visor</b><span>Modelo federado, capas, planos y fichas en la web.</span></li>
+        <li><b>Editor 4D</b><span>Cronograma y avance real sobre el modelo.</span></li>
+      </ul>
     </div>
 
-    <div class="combo-h reveal"><span class="eyebrow green">MCP + plugins</span><h3>Juntos rinden más</h3></div>
     <div class="combos reveal">
       <article class="combo">
         <div class="pair"><span>MCP</span>+<img src="https://lifecity-plugins.netlify.app/assets/landx-icon.svg" alt="" width="34" height="34" loading="lazy"><span>LandX</span></div>
-        <p>LandX trae el lote, el catastro y la masa POT al modelo. Con el MCP le pides a Claude que revise áreas, alturas e índices sobre esa masa y te los entregue en una tabla.</p>
+        <p>Del lote y la masa POT a una tabla de áreas, alturas e índices, sin salir de Revit.</p>
       </article>
       <article class="combo">
         <div class="pair"><span>MCP</span>+<img src="https://lifecity-plugins.netlify.app/assets/clash-resolver-logo.svg" alt="" width="34" height="34" loading="lazy"><span>Clash Resolver</span></div>
-        <p>Clash Resolver te dice qué interferencia resolver primero. Con el MCP y las skills, Claude modela la solución aprobada en tu Revit: desvíos, codos y conexiones.</p>
+        <p>Clash Resolver prioriza; Claude modela la solución aprobada: desvíos, codos y conexiones.</p>
       </article>
       <article class="combo">
         <div class="pair"><span>MCP</span>+<img src="https://lifecity-plugins.netlify.app/assets/disenador-ia-logo.svg" alt="" width="34" height="34" loading="lazy"><span>Diseñador IA</span></div>
-        <p>El Diseñador te da 3 opciones por paso. Con el MCP, Claude documenta la que elijas: cantidades, etiquetas y planos listos para coordinar.</p>
+        <p>Eliges una de las 3 opciones; Claude la documenta con cantidades, etiquetas y planos.</p>
       </article>
     </div>
 
@@ -546,7 +623,7 @@ footer{padding-block:56px 36px; background:var(--bg2)}
         <li data-s="0">
           <label class="chk"><input type="checkbox"> Hecho</label>
           <span class="n">1</span><b>Instala el puente</b>
-          <p>Ejecuta <code>LifeCityMCP_Revit_Setup</code>. Necesitas Revit 2024–2026, Claude Desktop y Node.js 20. ¿No lo tienes? Pídelo a <a href="mailto:proyectos@lifecity.com.co?subject=Instalador%20Claude%20MCP%20para%20Revit">proyectos@lifecity.com.co</a>.</p>
+          <p>Descarga <code>LifeCityMCP_Revit_Setup</code> desde tu acceso al curso y ejecútalo. Necesitas Revit 2024–2026, Claude Desktop y Node.js 20.</p>
         </li>
         <li data-s="1">
           <label class="chk"><input type="checkbox"> Hecho</label>
@@ -561,8 +638,8 @@ footer{padding-block:56px 36px; background:var(--bg2)}
         </li>
       </ol>
       <div class="inst-f">
+        <a class="btn btn-gold" data-link="comprar" href="https://lifecity-plugins.netlify.app/" target="_blank" rel="noopener">Obtener el MCP ↗</a>
         <a class="btn btn-ghost" data-link="guiaMcp" href="https://proyectos-lifecity.github.io/lifecity-bim-tab/guia/Guia-Instalacion-LifeCity-MCP.pdf" target="_blank" rel="noopener">Guía completa (PDF) ↗</a>
-        <a class="btn btn-ghost" href="mailto:proyectos@lifecity.com.co?subject=Soporte%20instalaci%C3%B3n%20Claude%20MCP%20para%20Revit">Soporte</a>
       </div>
     </div>
   </div>
@@ -629,15 +706,145 @@ footer{padding-block:56px 36px; background:var(--bg2)}
           <h3>Prepara tu obra para la Coordinación BIM Total</h3>
           <p>Coordinación 4D en obra y Coordinación BIM Total: interferencias resueltas antes de construir y avance controlado mientras construyes.</p>
           <div class="btns">
-            <a class="btn btn-gold" data-link="prueba4d" href="https://wa.link/p1ji2h" target="_blank" rel="noopener">Agenda tu prueba gratuita ↗</a>
-            <a class="btn btn-ghost" data-link="obra4d" href="https://coordinacion4d-obra.netlify.app/" target="_blank" rel="noopener">Servicio 4D ↗</a>
-            <a class="btn btn-ghost" data-link="bimTotal" href="https://coordinacionbimtotal.netlify.app/" target="_blank" rel="noopener">Coordinación BIM Total ↗</a>
+            <a class="btn btn-gold" data-link="comprar" href="https://lifecity-plugins.netlify.app/" target="_blank" rel="noopener">Obtener el MCP ↗</a>
           </div>
         </div>
       </article>
     </div>
   </div>
 </div>
+
+<!-- ══════════ CTA: tras el 4D ══════════ -->
+<section class="cta-sec">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div><span class="eyebrow">Tu siguiente paso</span><h3>Lleva este flujo a tu propia obra</h3><p>El MCP, los plugins y el software de coordinación, en un solo acceso.</p></div>
+      <div class="btns"><a class="btn btn-gold" data-link="comprar" href="https://lifecity-plugins.netlify.app/" target="_blank" rel="noopener">Obtener el MCP ↗</a><a class="btn btn-ghost" href="#plugins">Ver lo que incluye ↑</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ EXPERIENCIA ══════════ -->
+<section id="experiencia">
+  <div class="wrap">
+    <div class="exp reveal">
+      <figure class="exp-foto">
+        <img src="img/juan-david-barona.jpg" alt="Juan David Barona en obra, en las montañas del Valle del Cauca" width="720" height="1068" loading="lazy">
+        <figcaption><b>Juan David Barona</b><span>Arquitecto · Máster en BIM · Coordinador BIM</span></figcaption>
+      </figure>
+      <div class="exp-txt">
+        <span class="eyebrow">Quién coordina tu obra</span>
+        <h2>Coordinación BIM con obra real detrás</h2>
+        <p class="exp-lead">Soy arquitecto de la Pontificia Universidad Javeriana y máster en BIM. Coordino arquitectura, estructura y MEP de proyectos públicos y privados: del modelado al modelo federado listo para construir, con interferencias resueltas y planeación 4D.</p>
+        <div class="exp-stats">
+          <div><b>30.000 m²</b><span>en un solo proyecto coordinado</span></div>
+          <div><b>14 pisos</b><span>de uso mixto coordinados</span></div>
+          <div><b>10</b><span>proyectos modelados y coordinados</span></div>
+        </div>
+        <ol class="exp-list">
+          <li><span class="y">2026</span><div><b>Anturios</b> · 30.000 m², 8 niveles. Coordinación y modelado de todas las disciplinas. <i>Constructora Normandía · Comfandi</i></div></li>
+          <li><span class="y">2026</span><div><b>Calma Haven</b> · Arquitectura, estructura y MEP, modelo federado para obra y planeación 4D. <i>Acción Raíz</i></div></li>
+          <li><span class="y">2026</span><div><b>Florentino Living</b> · 1.800 m² para rentas cortas: coordinación MEP, arquitectura y estructura. <i>Elexa Real Estate</i></div></li>
+          <li><span class="y">2025</span><div><b>Edificio E</b> · 14 pisos de uso mixto en un lote de 7.050 m² junto al río. <i>Elexa Real Estate</i></div></li>
+          <li><span class="y">2025</span><div><b>U. Antonio José Camacho</b> · Eléctrico e iluminación, 10.000 m². <i>Grupo Sidec</i> · <b>Planta Senthia</b> · Hidrosanitario industrial, 2.000 m².</div></li>
+          <li><span class="y">2023–24</span><div><b>Insula Grandi</b> (10 pisos, <i>OP14</i>) · <b>Casa Condado</b> (licencia, <i>JBN</i>) · <b>Patio Taller Montería</b> (diseño, <i>Mobile Consulting</i>).</div></li>
+        </ol>
+        <div class="chips exp-chips">
+          <span class="chip">Arquitecto · Javeriana</span><span class="chip">Máster en BIM · U. Isabel I</span><span class="chip">Diplomado BIM · Javeriana 2025</span>
+          <span class="chip">Revit</span><span class="chip">Navisworks</span><span class="chip">Revizto</span><span class="chip">Trimble</span><span class="chip">Inglés avanzado</span>
+        </div>
+        <div class="btns"><a class="btn btn-gold" data-link="comprar" href="https://lifecity-plugins.netlify.app/" target="_blank" rel="noopener">Obtener el MCP ↗</a><a class="btn btn-ghost" href="#proyectos">Ver los modelos 3D ↓</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PROYECTOS ══════════ -->
+<section id="proyectos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow green">Portafolio · Modelos 3D</span>
+        <h2>Prende y apaga cada disciplina</h2>
+      </div>
+      <p>Los modelos federados de obras que coordinamos, abiertos sin iniciar sesión. Gira el modelo y prende o apaga cada capa.</p>
+    </div>
+
+    <div class="sub-h reveal"><h3>Proyectos pasados</h3><span>Coordinación BIM Total · modelos y planos publicados</span></div>
+    <div class="pasados">
+
+      <article class="pp reveal">
+        <div class="pp-info">
+          <span class="eyebrow">Caso destacado · con 4D</span>
+          <h3>Calma Haven</h3>
+          <p>Coordinación de todas las redes MEP del proyecto y simulación 4D de las disciplinas hidrosanitaria y eléctrica, enlazadas al cronograma de obra.</p>
+          <div class="stats"><div><b>6</b><span>Modelos</span></div><div><b>102</b><span>Planos</span></div><div><b>3</b><span>Sim. 4D</span></div></div>
+          <div class="chips"><span class="chip">Hidrosanitario</span><span class="chip">Eléctrico</span><span class="chip">HVAC</span><span class="chip">GLP</span><span class="chip">Comunicaciones</span></div>
+        </div>
+        <div class="pp-wins">
+          <div class="win" data-win>
+            <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-url" data-url></span><a data-open target="_blank" rel="noopener">Abrir ↗</a></div>
+            <div class="win-body" data-vitrina="calma" data-src="https://bim-hub-visor.lifecity.workers.dev/p/7GoErqPaXc" data-title="BIM Hub Visor · Calma Haven"></div>
+          </div>
+          <div class="win" data-win>
+            <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span>
+              <span class="win-tabs" role="group" aria-label="Simulación 4D">
+                <button type="button" aria-pressed="true" data-tab="https://claude.ai/artifact/V3n4r6wmXZdyU6q7R6akXP" data-name="Simulación 4D · Hidrosanitario">4D Hidrosanitario</button>
+                <button type="button" aria-pressed="false" data-tab="https://claude.ai/artifact/JNvAQm5DBHRLj16ZQ5P99a" data-name="Simulación 4D · Eléctrico">4D Eléctrico</button>
+                <button type="button" aria-pressed="false" data-tab="https://claude.ai/artifact/CFBYmvrPR9zayMPNVsqQwi" data-name="Simulación 4D · General">4D General</button>
+              </span>
+              <span class="win-url" data-url></span><a data-open target="_blank" rel="noopener">Abrir ↗</a></div>
+            <!-- Artefactos de Claude: claude.ai no permite incrustarlos (frame-ancestors), así que se abren en pestaña nueva -->
+            <div class="win-body" data-noembed data-src="https://claude.ai/artifact/V3n4r6wmXZdyU6q7R6akXP" data-title="Simulación 4D · Hidrosanitario"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="pp reveal">
+        <div class="pp-info">
+          <span class="eyebrow">Proyecto pasado</span>
+          <h3>Edificio E</h3>
+          <p>Coordinación MEP y documentación de pases: plantillas de vista, callouts, cortes longitudinales y transversales, y planos de pase numerados por estándar.</p>
+          <div class="stats"><div><b>10</b><span>Modelos</span></div><div><b>146</b><span>Planos</span></div></div>
+          <div class="chips"><span class="chip">RCI</span><span class="chip">Hidráulico</span><span class="chip">Eléctrico</span><span class="chip">Gas</span><span class="chip">Pases MEP</span></div>
+        </div>
+        <div class="pp-wins">
+          <div class="win" data-win>
+            <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-url" data-url></span><a data-open target="_blank" rel="noopener">Abrir ↗</a></div>
+            <div class="win-body" data-vitrina="edificioE" data-src="https://bim-hub-visor.lifecity.workers.dev/p/gTBZnymdrW" data-title="BIM Hub Visor · Edificio E"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="pp reveal">
+        <div class="pp-info">
+          <span class="eyebrow">Proyecto pasado</span>
+          <h3>Florentino Living</h3>
+          <p>Coordinación y documentación de HVAC, redes sanitarias y sistemas de comunicaciones (CCTV, SDI, WiFi y control de acceso) por sistema y por piso.</p>
+          <div class="stats"><div><b>8</b><span>Modelos</span></div><div><b>126</b><span>Planos</span></div></div>
+          <div class="chips"><span class="chip">HVAC</span><span class="chip">Sanitario</span><span class="chip">CCTV · SDI</span><span class="chip">WiFi · CA</span></div>
+        </div>
+        <div class="pp-wins">
+          <div class="win" data-win>
+            <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-url" data-url></span><a data-open target="_blank" rel="noopener">Abrir ↗</a></div>
+            <div class="win-body" data-vitrina="florentino" data-src="https://bim-hub-visor.lifecity.workers.dev/p/2RYvbtRdcJ" data-title="BIM Hub Visor · Florentino Living"></div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ CTA: tras los modelos ══════════ -->
+<section class="cta-sec">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div><span class="eyebrow">Así se ve tu proyecto coordinado</span><h3>Tu modelo, en este mismo visor</h3><p>Instala el MCP, publica tu modelo en el BIM Hub y coordinamos tu obra con el mismo método.</p></div>
+      <div class="btns"><a class="btn btn-gold" data-link="comprar" href="https://lifecity-plugins.netlify.app/" target="_blank" rel="noopener">Obtener el MCP ↗</a><a class="btn btn-ghost" href="#plazas">Ver las 3 plazas ↓</a></div>
+    </div>
+  </div>
+</section>
 
 <!-- ══════════ CALMA HAVEN ══════════ -->
 <section id="calma">
@@ -734,162 +941,16 @@ footer{padding-block:56px 36px; background:var(--bg2)}
   </div>
 </section>
 
-<!-- ══════════ ECOSISTEMA ══════════ -->
-<section id="ecosistema">
+<!-- ══════════ PLAZAS ══════════ -->
+<section id="plazas-sec">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <span class="eyebrow">Ecosistema Life City</span>
-        <h2>Revit + Claude, trabajando por ti</h2>
-      </div>
-      <p>El MCP de Life City conecta Claude con Revit. Sobre él corren las skills de coordinación, los plugins y el visor donde el equipo aprueba.</p>
-    </div>
-
-    <div class="eco reveal">
-      <article class="card w3 hl">
-        <div class="ico">HUB</div>
-        <span class="eyebrow">Herramienta</span>
-        <h3>BIM Hub Visor</h3>
-        <p>El modelo federado y los planos en el navegador, con acceso por proyecto y login de Google.</p>
-        <ul>
-          <li>Capas por modelo y planos flotantes sobre el 3D</li>
-          <li>Cantidades por categoría y nivel</li>
-          <li>Fichas técnicas ligadas a cada elemento</li>
-          <li>Publicación directa desde Revit</li>
-        </ul>
-        <div class="btns"><a class="btn btn-gold" data-link="visor" href="https://bim-hub-visor.lifecity.workers.dev/" target="_blank" rel="noopener">Abrir BIM Hub Visor ↗</a></div>
-      </article>
-
-      <article class="card">
-        <div class="ico">CAD</div>
-        <span class="eyebrow green">Skill</span>
-        <h3>CAD a MEP</h3>
-        <p>Lee las convenciones y bloques del DWG y coloca la familia correcta en su coordenada y rotación exactas.</p>
-        <div class="chips"><span class="chip">Tomas</span><span class="chip">Luminarias</span><span class="chip">Telecom</span><span class="chip">Tableros</span></div>
-      </article>
-
-      <article class="card">
-        <div class="ico">DET</div>
-        <span class="eyebrow green">Skill</span>
-        <h3>Paquete de detalle</h3>
-        <p>Por cada baño: callout, dos cortes y una vista 3D a la altura de la vista, montados en su propio plano.</p>
-        <div class="chips"><span class="chip">Callout</span><span class="chip">Cortes</span><span class="chip">3D</span><span class="chip">Planos</span></div>
-      </article>
-
-      <article class="card">
-        <div class="ico">RES</div>
-        <span class="eyebrow green">Skills</span>
-        <h3>Resolución de conflictos</h3>
-        <p>Skills de Claude que resuelven interferencias MEP como misiones: propuesta, aprobación y modelado.</p>
-        <div class="chips"><span class="chip">Clashes</span><span class="chip">Codos 90→2×45</span><span class="chip">Yee 45°</span><span class="chip">Conectores</span><span class="chip">Conduit offset</span></div>
-      </article>
-
-      <article class="card w6" style="order:1">
-        <div class="ico">IA</div>
-        <span class="eyebrow">Diseño con IA</span>
-        <h3>Diseñador con IA</h3>
-        <p>Del suelo de masa a la planta amoblada, con objetos nativos de Revit.</p>
-        <ul>
-          <li>3 opciones de diseño en cada paso</li>
-          <li>Masa normativa → distribución → planta amoblada</li>
-          <li>Modelado nativo e historial en la nube</li>
-        </ul>
-        <div class="btns"><a class="btn btn-ghost" data-link="plugins" href="https://lifecity-plugins.netlify.app/" target="_blank" rel="noopener">Ver Diseñador con IA ↗</a></div>
-      </article>
-
-      <article class="card w3" style="order:-1">
-        <div class="ico">4D</div>
-        <span class="eyebrow">Herramienta</span>
-        <h3>Editor 4D</h3>
-        <p>Modelo, cronograma y avance de obra en una sola vista. La herramienta del servicio de Coordinación 4D.</p>
-        <ul><li>Planeado vs. real</li><li>Ruta crítica resaltada</li><li>Para residentes, interventoría y coordinación</li></ul>
-        <div class="btns"><a class="btn btn-ghost" data-link="editor4d" href="https://baronaarchitect-collab.github.io/4d-lc-editor/" target="_blank" rel="noopener">Abrir Editor 4D ↗</a></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ PROYECTOS ══════════ -->
-<section id="proyectos">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <span class="eyebrow green">Portafolio</span>
-        <h2>Proyectos</h2>
-      </div>
-      <p>Obras coordinadas por Life City, con sus modelos federados abiertos en el BIM Hub Visor.</p>
-    </div>
-
-    <div class="sub-h reveal"><h3>Proyectos pasados</h3><span>Coordinación BIM Total · modelos y planos publicados</span></div>
-    <div class="pasados">
-
-      <article class="pp reveal">
-        <div class="pp-info">
-          <span class="eyebrow">Caso destacado · con 4D</span>
-          <h3>Calma Haven</h3>
-          <p>Coordinación de todas las redes MEP del proyecto y simulación 4D de las disciplinas hidrosanitaria y eléctrica, enlazadas al cronograma de obra.</p>
-          <div class="stats"><div><b>6</b><span>Modelos</span></div><div><b>102</b><span>Planos</span></div><div><b>3</b><span>Sim. 4D</span></div></div>
-          <div class="chips"><span class="chip">Hidrosanitario</span><span class="chip">Eléctrico</span><span class="chip">HVAC</span><span class="chip">GLP</span><span class="chip">Comunicaciones</span></div>
-        </div>
-        <div class="pp-wins">
-          <div class="win" data-win>
-            <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-url" data-url></span><a data-open target="_blank" rel="noopener">Abrir ↗</a></div>
-            <div class="win-body" data-vitrina="calma" data-src="https://bim-hub-visor.lifecity.workers.dev/p/7GoErqPaXc" data-title="BIM Hub Visor · Calma Haven"></div>
-          </div>
-          <div class="win" data-win>
-            <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span>
-              <span class="win-tabs" role="group" aria-label="Simulación 4D">
-                <button type="button" aria-pressed="true" data-tab="https://claude.ai/artifact/V3n4r6wmXZdyU6q7R6akXP" data-name="Simulación 4D · Hidrosanitario">4D Hidrosanitario</button>
-                <button type="button" aria-pressed="false" data-tab="https://claude.ai/artifact/JNvAQm5DBHRLj16ZQ5P99a" data-name="Simulación 4D · Eléctrico">4D Eléctrico</button>
-                <button type="button" aria-pressed="false" data-tab="https://claude.ai/artifact/CFBYmvrPR9zayMPNVsqQwi" data-name="Simulación 4D · General">4D General</button>
-              </span>
-              <span class="win-url" data-url></span><a data-open target="_blank" rel="noopener">Abrir ↗</a></div>
-            <!-- Artefactos de Claude: claude.ai no permite incrustarlos (frame-ancestors), así que se abren en pestaña nueva -->
-            <div class="win-body" data-noembed data-src="https://claude.ai/artifact/V3n4r6wmXZdyU6q7R6akXP" data-title="Simulación 4D · Hidrosanitario"></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="pp reveal">
-        <div class="pp-info">
-          <span class="eyebrow">Proyecto pasado</span>
-          <h3>Edificio E</h3>
-          <p>Coordinación MEP y documentación de pases: plantillas de vista, callouts, cortes longitudinales y transversales, y planos de pase numerados por estándar.</p>
-          <div class="stats"><div><b>10</b><span>Modelos</span></div><div><b>146</b><span>Planos</span></div></div>
-          <div class="chips"><span class="chip">RCI</span><span class="chip">Hidráulico</span><span class="chip">Eléctrico</span><span class="chip">Gas</span><span class="chip">Pases MEP</span></div>
-        </div>
-        <div class="pp-wins">
-          <div class="win" data-win>
-            <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-url" data-url></span><a data-open target="_blank" rel="noopener">Abrir ↗</a></div>
-            <div class="win-body" data-vitrina="edificioE" data-src="https://bim-hub-visor.lifecity.workers.dev/p/gTBZnymdrW" data-title="BIM Hub Visor · Edificio E"></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="pp reveal">
-        <div class="pp-info">
-          <span class="eyebrow">Proyecto pasado</span>
-          <h3>Florentino Living</h3>
-          <p>Coordinación y documentación de HVAC, redes sanitarias y sistemas de comunicaciones (CCTV, SDI, WiFi y control de acceso) por sistema y por piso.</p>
-          <div class="stats"><div><b>8</b><span>Modelos</span></div><div><b>126</b><span>Planos</span></div></div>
-          <div class="chips"><span class="chip">HVAC</span><span class="chip">Sanitario</span><span class="chip">CCTV · SDI</span><span class="chip">WiFi · CA</span></div>
-        </div>
-        <div class="pp-wins">
-          <div class="win" data-win>
-            <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-url" data-url></span><a data-open target="_blank" rel="noopener">Abrir ↗</a></div>
-            <div class="win-body" data-vitrina="florentino" data-src="https://bim-hub-visor.lifecity.workers.dev/p/2RYvbtRdcJ" data-title="BIM Hub Visor · Florentino Living"></div>
-          </div>
-        </div>
-      </article>
-    </div>
-
     <div class="plazas-wrap reveal" id="plazas">
       <div class="plazas-head">
         <div>
           <span class="eyebrow">Próximos proyectos</span>
           <h3>Abriremos 3 plazas de coordinación</h3>
         </div>
-        <p>Abriremos plazas para la Coordinación BIM Total de 3 proyectos. Tienen derecho a postularse quienes tengan el curso Life City BIM Management Hub y el MCP instalado.</p>
+        <p>Abriremos plazas para la Coordinación BIM Total de 3 proyectos. Tienen derecho a postularse quienes tengan el curso Life City BIM Management Hub y el MCP instalado. La postulación se hace entrando al BIM Hub Visor con tu cuenta.</p>
       </div>
       <div class="plazas">
         <div class="plaza"><span class="st">Próximamente</span><span class="n">01</span><h4>Plaza 1</h4><p>Coordinación BIM Total de un proyecto, con su modelo federado en el BIM Hub Visor.</p></div>
@@ -901,14 +962,14 @@ footer{padding-block:56px 36px; background:var(--bg2)}
           <b id="req-t">Requisitos para postular tu proyecto</b>
           <ul class="req-list">
             <li id="req-c"><label class="chk"><input type="checkbox" id="req-curso"> Tengo el curso Life City BIM Management Hub</label>
-              <a class="req-go-link" id="req-curso-go" data-link="plugins" href="https://lifecity-plugins.netlify.app/" target="_blank" rel="noopener">Adquirir el curso ↗</a></li>
+              <a class="req-go-link" id="req-curso-go" data-link="comprar" href="https://lifecity-plugins.netlify.app/" target="_blank" rel="noopener">Adquirir el curso ↗</a></li>
             <li id="req-i"><span class="mk" aria-hidden="true"></span><span id="req-i-t">Claude MCP para Revit instalado</span>
               <a class="req-go-link" href="#mcp" id="req-sop">Instalar ↑</a></li>
           </ul>
           <div class="meter"><i id="req-m"></i></div>
         </div>
         <div class="btns" style="margin:0;padding:0">
-          <a class="btn btn-gold" id="req-go" aria-disabled="true" href="mailto:proyectos@lifecity.com.co?subject=Postulaci%C3%B3n%20a%20plaza%20de%20Coordinaci%C3%B3n%20BIM%20Total&body=Proyecto%3A%20%0ACiudad%3A%20%0A%C3%81rea%20(m2)%3A%20%0ADisciplinas%3A%20%0ATengo%20el%20curso%20y%20el%20MCP%20instalado%3A%20S%C3%AD">Postular mi proyecto</a>
+          <a class="btn btn-gold" id="req-go" aria-disabled="true" data-link="visor" href="https://bim-hub-visor.lifecity.workers.dev/" target="_blank" rel="noopener">Entrar al BIM Hub y postular ↗</a>
         </div>
       </div>
     </div>
@@ -929,14 +990,14 @@ footer{padding-block:56px 36px; background:var(--bg2)}
         <a href="#plugins">Plugins</a>
         <a href="#mcp">Claude MCP</a>
         <a href="#coordinar">Coordinar</a>
-        <a href="#ecosistema">Ecosistema</a>
+        <a href="#experiencia">Experiencia</a>
         <a href="#proyectos">Proyectos</a>
         <a data-link="coordinacion" href="https://www.lifecity.com.co/coordinacion-bim/" target="_blank" rel="noopener">Coordinación BIM</a>
       </div>
     </div>
     <div class="f-bottom">
       <span>© 2026 Life City · Todos los derechos reservados</span>
-      <span>proyectos@lifecity.com.co</span>
+      <span>Life City BIM Management Hub · Colombia, Latam</span>
     </div>
   </div>
 </footer>
@@ -952,11 +1013,11 @@ if (/^#(servicios|contacto|valores)$/.test(location.hash)) location.replace("/co
 const LINKS = {
   coordinacion: "https://www.lifecity.com.co/coordinacion-bim/",
   obra4d      : "https://coordinacion4d-obra.netlify.app/",
-  prueba4d    : "https://wa.link/p1ji2h",
   editor4d    : "https://baronaarchitect-collab.github.io/4d-lc-editor/",
   bimTotal    : "https://coordinacionbimtotal.netlify.app/",
   visor       : "https://bim-hub-visor.lifecity.workers.dev/",
   plugins     : "https://lifecity-plugins.netlify.app/",
+  comprar     : "https://lifecity-plugins.netlify.app/",   // donde se compra el curso (MCP + plugins)
   guiaMcp     : "https://proyectos-lifecity.github.io/lifecity-bim-tab/guia/Guia-Instalacion-LifeCity-MCP.pdf"
 };
 /* Vitrinas públicas del BIM Hub (sin login, solo modelos 3D con capas).
@@ -1021,7 +1082,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") { cerrarDrop
 const drawer = $("#drawer"), burger = $("#burger");
 drawer.innerHTML = ["mision","vision","valores"].map(k =>
     `<button type="button" data-k="${k}">${esc(ABOUT[k].tag === "ADN de Life City" ? "Valores" : ABOUT[k].tag)} ▾</button><div class="sub" data-sub="${k}" hidden></div>`).join("") +
-  [["#plugins","Plugins"],["#mcp","Claude MCP"],["#coordinar","Coordinar"],["#ecosistema","Ecosistema"],["#proyectos","Proyectos"]]
+  [["#plugins","Plugins"],["#mcp","Claude MCP"],["#coordinar","Coordinar"],["#experiencia","Experiencia"],["#proyectos","Modelos 3D"],["#plazas","Plazas"]]
     .map(([h,t]) => `<a href="${h}">${t}</a>`).join("");
 drawer.addEventListener("click", e => {
   const b = e.target.closest("button[data-k]");
