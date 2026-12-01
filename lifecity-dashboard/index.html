@@ -213,6 +213,12 @@ section{padding-block:96px; border-bottom:1px solid var(--border)}
 .ch-info h3{font-size:30px}
 .ch-info p{color:var(--soft); font-size:14.5px}
 .spec{display:grid; grid-template-columns:auto 1fr; gap:6px 14px; font-size:13px; margin-top:4px}
+.mcp-fix{margin-top:6px; padding:12px 14px; border-left:3px solid var(--gold); background:rgba(184,150,62,.10)}
+.mcp-fix b{display:block; font-family:var(--cond); font-weight:800; font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-lt)}
+.mcp-fix p{color:var(--text); font-size:14px; margin-top:4px}
+.mcp-ben{list-style:none; padding:0; margin:0; display:grid; gap:5px}
+.mcp-ben li{font-size:13px; color:var(--soft); padding-left:20px; position:relative}
+.mcp-ben li::before{content:'✓'; position:absolute; left:0; color:var(--green-lt); font-weight:600}
 .spec dt{color:var(--muted); font-family:var(--cond); letter-spacing:.12em; text-transform:uppercase; font-size:11.5px; padding-top:2px}
 .spec dd{margin:0; color:var(--text); font-family:var(--mono); font-size:12.5px; overflow-wrap:anywhere}
 .ch-nav{display:flex; gap:8px; margin-top:auto; padding-top:10px}
@@ -854,7 +860,7 @@ footer{padding-block:56px 36px; background:var(--bg2)}
         <span class="eyebrow">Caso real · Calma Haven</span>
         <h2>Cada artefacto, en su lugar</h2>
       </div>
-      <p>Así coordinamos los artefactos eléctricos e hidrosanitarios de Calma Haven. Toca un punto para ver qué es y cómo se resolvió.</p>
+      <p>Así coordinamos los artefactos eléctricos e hidrosanitarios de Calma Haven. Toca un punto para ver qué es y cómo el MCP resuelve sus interferencias en tu Revit.</p>
     </div>
 
     <div class="ch reveal">
@@ -1137,37 +1143,48 @@ medir(); alScroll();
 const PUNTOS = [
   { l:"hid", x:137, y:300, t:"Sanitario", tag:"Hidrosanitario · Aparato",
     p:"Aparato conectado del vínculo arquitectónico al ramal de agua fría y a la red sanitaria de 4\" con Yee a 45°.",
-    s:[["AF","½\" desde cielo"],["Desagüe","4\" PVC sanitaria"],["Conexión","Yee 45° al principal"]] },
+    s:[["AF","½\" desde cielo"],["Desagüe","4\" PVC sanitaria"],["Conexión","Yee 45° al principal"]],
+    m:"Claude conecta el aparato del vínculo a la red con una Yee a 45° y revisa que el ramal no choque con vigas." },
   { l:"hid", x:232, y:300, t:"Lavamanos", tag:"Hidrosanitario · Aparato",
     p:"Bajantes de agua fría y caliente al eje del muro y salida perpendicular hacia la grifería.",
-    s:[["AF / ACS","½\" PEX · bajante en muro"],["Altura","0,50 m sobre NPT"],["Desagüe","1½\" con sifón"]] },
+    s:[["AF / ACS","½\" PEX · bajante en muro"],["Altura","0,50 m sobre NPT"],["Desagüe","1½\" con sifón"]],
+    m:"Claude baja los ramales a 0,50 m sobre el NPT y los saca perpendiculares al muro, sin cruzar otras redes." },
   { l:"hid", x:360, y:170, t:"Ducha", tag:"Hidrosanitario · Aparato",
     p:"Alimentación mezcladora AF/ACS desde cielo; desagüe con pendiente revisada por microramal.",
-    s:[["AF / ACS","½\" desde cielo"],["Desagüe","2\" con pendiente ≥ 2%"],["Resuelto","Pendiente por microramal"]] },
+    s:[["AF / ACS","½\" desde cielo"],["Desagüe","2\" con pendiente ≥ 2%"],["Resuelto","Pendiente por microramal"]],
+    m:"Claude revisa la pendiente de cada microramal y corrige los tramos que no la cumplen." },
   { l:"hid", x:565, y:290, t:"Lavaplatos", tag:"Hidrosanitario · Aparato",
     p:"Ramal de cocina conectado al principal sin codos de 90° en la sanitaria: dos codos de 45° con niple.",
-    s:[["AF / ACS","½\""],["Desagüe","2\" · 2×45° en lugar de 90°"]] },
+    s:[["AF / ACS","½\""],["Desagüe","2\" · 2×45° en lugar de 90°"]],
+    m:"Claude cambia cada codo de 90° por dos de 45° con niple y conserva la pendiente de la red." },
   { l:"hid", x:777, y:230, t:"Calentador", tag:"Hidrosanitario · Equipo",
     p:"Origen del agua caliente: la red ACS sale del calentador y recorre el cielo hasta cada aparato.",
-    s:[["Entrada","AF ½\""],["Salida","ACS ½\" por cielo"]] },
+    s:[["Entrada","AF ½\""],["Salida","ACS ½\" por cielo"]],
+    m:"Claude conecta los equipos del vínculo a la red: salida recta, a 45° o con bajante en muro." },
   { l:"hid", x:850, y:300, t:"Bajante sanitaria", tag:"Hidrosanitario · Red",
     p:"Bajante vertical del módulo con ventilación hacia cubierta; recibe todos los ramales del piso.",
-    s:[["Diámetro","4\" PVC"],["Ventilación","Hacia cubierta"]] },
+    s:[["Diámetro","4\" PVC"],["Ventilación","Hacia cubierta"]],
+    m:"Claude ubica la bajante entre niveles, la libera de la estructura y saca las plantas para proponer su paso." },
   { l:"ele", x:837, y:228, t:"Tablero de distribución", tag:"Eléctrico · Equipo",
     p:"De aquí salen los circuitos de iluminación y tomas del apartamento, por tubería bajo losa y por cielo.",
-    s:[["Circuitos","Iluminación · tomas · GFCI"],["Red","Conduit EMT / PVC"]] },
+    s:[["Circuitos","Iluminación · tomas · GFCI"],["Red","Conduit EMT / PVC"]],
+    m:"Claude replica la red bajo losa al cielo y crea las bajantes a cada aparato, sin cruces." },
   { l:"ele", x:232, y:142, t:"Luminaria", tag:"Eléctrico · Iluminación",
     p:"Colocada desde el bloque del DWG con su coordenada y rotación exactas, y comentario con el nombre del bloque.",
-    s:[["Origen","Bloque CAD → familia Revit"],["Montaje","Cielo raso +2,40"]] },
+    s:[["Origen","Bloque CAD → familia Revit"],["Montaje","Cielo raso +2,40"]],
+    m:"Claude coloca las familias desde los bloques del DWG con su coordenada y rotación exactas." },
   { l:"ele", x:420, y:262, t:"Interruptor", tag:"Eléctrico · Control",
     p:"Interruptor junto a la puerta con bajante desde cielo; la red se replica de losa a cielo con bajantes al aparato.",
-    s:[["Altura","1,20 m"],["Bajante","Desde cielo"]] },
+    s:[["Altura","1,20 m"],["Bajante","Desde cielo"]],
+    m:"Claude crea la bajante desde cielo y la desvía si cruza la red hidráulica." },
   { l:"ele", x:660, y:332, t:"Toma GFCI", tag:"Eléctrico · Tomas",
     p:"Toma con protección GFCI en zona húmeda, alimentada por tubería bajo losa desde el tablero.",
-    s:[["Tipo","GFCI"],["Ruta","Bajo losa"]] },
+    s:[["Tipo","GFCI"],["Ruta","Bajo losa"]],
+    m:"Claude detecta los cruces del conduit bajo losa con la sanitaria y modela el desvío aprobado." },
   { l:"ele", x:120, y:142, t:"Extractor", tag:"Eléctrico · Ventilación",
     p:"Extractor del baño en cielo raso; su conduit cruza la red hidráulica con un conduit offset verificado.",
-    s:[["Cruce","Conduit offset Eje X / Eje Y"],["Montaje","Cielo raso"]] }
+    s:[["Cruce","Conduit offset Eje X / Eje Y"],["Montaje","Cielo raso"]],
+    m:"Claude detecta el cruce entre conduits y coloca un conduit offset orientado y verificado." }
 ];
 const NS = "http://www.w3.org/2000/svg", gHs = $("#ch-hs");
 PUNTOS.forEach((pt, i) => {
@@ -1187,8 +1204,16 @@ function mostrar(i) {
   $("#ch-info").innerHTML = `<span class="tag" style="--c:${p.l === "hid" ? "var(--af)" : "var(--gold)"}">${String(i+1).padStart(2,"0")} · ${esc(p.tag)}</span>
     <h3>${esc(p.t)}</h3><p>${esc(p.p)}</p>
     <dl class="spec">${p.s.map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+    <div class="mcp-fix"><b>Con el MCP</b><p>${esc(p.m)}</p></div>
+    <ul class="mcp-ben">
+      <li>Detecta los cruces entre redes MEP, estructura y vínculos</li>
+      <li>Prioriza cuál resolver primero</li>
+      <li>Te propone la solución y tú la apruebas</li>
+      <li>La modela en tu Revit y la verifica</li>
+      <li>Horas de rediseño que se vuelven minutos</li>
+    </ul>
     <div class="ch-nav"><button class="btn btn-ghost" type="button" data-mv="-1">← Anterior</button><button class="btn btn-ghost" type="button" data-mv="1">Siguiente →</button></div>
-    <a class="btn btn-gold" data-link="visor" href="${LINKS.visor}" target="_blank" rel="noopener" style="margin-top:8px">Ver el modelo en BIM Hub ↗</a>`;
+    <a class="btn btn-gold" data-link="comprar" href="${LINKS.comprar}" target="_blank" rel="noopener" style="margin-top:8px">Obtener el MCP ↗</a>`;
 }
 gHs.addEventListener("click", e => { const g = e.target.closest(".hs"); if (g) mostrar(+g.dataset.i); });
 gHs.addEventListener("keydown", e => { const g = e.target.closest(".hs"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); mostrar(+g.dataset.i); } });
