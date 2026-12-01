@@ -428,6 +428,21 @@ section{padding-block:96px; border-bottom:1px solid var(--border)}
 .win-load small{color:var(--muted); font-size:12px; max-width:40ch}
 @media(max-width:520px){.win-tabs button{padding:4px 7px; font-size:10.5px} .win-url{display:none} .win-bar{flex-wrap:wrap} .win-tabs{flex-wrap:wrap; order:3; width:100%}}
 
+/* carrusel de modelos (Calma Haven) */
+.car .car-tabs button{white-space:nowrap}
+.car-view{position:relative; overflow:hidden; aspect-ratio:4/3; min-height:420px; max-height:640px; background:var(--bg)}
+@media(max-width:560px){.car-view{aspect-ratio:auto; height:520px; min-height:0}}
+.car-track{display:flex; height:100%; transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.car-slide{position:relative; flex:0 0 100%; height:100%}
+.car-slide iframe{position:absolute; inset:0; width:100%; height:100%; border:0; background:var(--bg)}
+.car-arr{position:absolute; top:50%; transform:translateY(-50%); z-index:3; width:40px; height:56px; border:1px solid var(--border); background:rgba(10,17,13,.78); color:var(--text); font-size:30px; line-height:1; cursor:pointer}
+.car-arr:hover{border-color:var(--gold); color:var(--gold)}
+.car-arr.prev{left:8px} .car-arr.next{right:8px}
+.car-foot{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 14px; border-top:1px solid var(--border-g); background:#0c1510}
+.car-cap{font-family:var(--cond); font-weight:700; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--soft)}
+.car-dots{display:flex; gap:8px}
+.car-dots button{width:26px; height:4px; border:0; padding:0; background:var(--border-g); cursor:pointer}
+.car-dots button[aria-current="true"]{background:var(--gold)}
 /* próximos proyectos: plazas */
 .plazas-wrap{border:1px solid var(--gold); background:linear-gradient(135deg,rgba(184,150,62,.14),var(--bg2) 55%); padding:38px 34px}
 @media(max-width:520px){.plazas-wrap{padding:28px 18px}}
@@ -784,24 +799,25 @@ footer{padding-block:56px 36px; background:var(--bg2)}
           <span class="eyebrow">Caso destacado · con 4D</span>
           <h3>Calma Haven</h3>
           <p>Coordinación de todas las redes MEP del proyecto y simulación 4D de las disciplinas hidrosanitaria y eléctrica, enlazadas al cronograma de obra.</p>
-          <div class="stats"><div><b>6</b><span>Modelos</span></div><div><b>102</b><span>Planos</span></div><div><b>3</b><span>Sim. 4D</span></div></div>
+          <div class="stats"><div><b>6</b><span>Modelos</span></div><div><b>102</b><span>Planos</span></div><div><b>2</b><span>Sim. 4D</span></div></div>
           <div class="chips"><span class="chip">Hidrosanitario</span><span class="chip">Eléctrico</span><span class="chip">HVAC</span><span class="chip">GLP</span><span class="chip">Comunicaciones</span></div>
         </div>
         <div class="pp-wins">
-          <div class="win" data-win>
-            <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-url" data-url></span><a data-open target="_blank" rel="noopener">Abrir ↗</a></div>
-            <div class="win-body" data-vitrina="calma" data-src="https://bim-hub-visor.lifecity.workers.dev/p/7GoErqPaXc" data-title="BIM Hub Visor · Calma Haven"></div>
-          </div>
-          <div class="win" data-win>
+          <!-- Carrusel: 1) vitrina del BIM Hub, 2–3) simulaciones 4D (copias de los artefactos de Claude servidas desde 4d/) -->
+          <div class="win car" id="car-calma" aria-roledescription="carrusel" aria-label="Modelos 3D de Calma Haven">
             <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span>
-              <span class="win-tabs" role="group" aria-label="Simulación 4D">
-                <button type="button" aria-pressed="true" data-tab="https://claude.ai/artifact/V3n4r6wmXZdyU6q7R6akXP" data-name="Simulación 4D · Hidrosanitario">4D Hidrosanitario</button>
-                <button type="button" aria-pressed="false" data-tab="https://claude.ai/artifact/JNvAQm5DBHRLj16ZQ5P99a" data-name="Simulación 4D · Eléctrico">4D Eléctrico</button>
-                <button type="button" aria-pressed="false" data-tab="https://claude.ai/artifact/CFBYmvrPR9zayMPNVsqQwi" data-name="Simulación 4D · General">4D General</button>
-              </span>
-              <span class="win-url" data-url></span><a data-open target="_blank" rel="noopener">Abrir ↗</a></div>
-            <!-- Artefactos de Claude: claude.ai no permite incrustarlos (frame-ancestors), así que se abren en pestaña nueva -->
-            <div class="win-body" data-noembed data-src="https://claude.ai/artifact/V3n4r6wmXZdyU6q7R6akXP" data-title="Simulación 4D · Hidrosanitario"></div>
+              <span class="win-tabs car-tabs" role="tablist" aria-label="Modelos de Calma Haven"></span>
+              <a data-open target="_blank" rel="noopener">Abrir ↗</a></div>
+            <div class="car-view">
+              <div class="car-track">
+                <div class="car-slide" data-vitrina="calma" data-name="Modelo 3D" data-title="Modelo 3D federado · prende y apaga capas"></div>
+                <div class="car-slide" data-src="4d/hidrosanitario/" data-name="4D Hidrosanitario" data-title="Simulación 4D · Hidrosanitario"></div>
+                <div class="car-slide" data-src="4d/electrico/" data-name="4D Eléctrico" data-title="Simulación 4D · Eléctrico"></div>
+              </div>
+              <button class="car-arr prev" type="button" aria-label="Anterior">‹</button>
+              <button class="car-arr next" type="button" aria-label="Siguiente">›</button>
+            </div>
+            <div class="car-foot"><span class="car-cap" aria-live="polite"></span><span class="car-dots"></span></div>
           </div>
         </div>
       </article>
@@ -1316,6 +1332,42 @@ $$("[data-win]").forEach(win => {
   }));
   pintar();
 });
+
+/* ── carrusel de Calma Haven: vitrina + 2 simulaciones 4D, cada vista se carga al mostrarla ── */
+(function () {
+  const car = $("#car-calma"); if (!car) return;
+  const slides = [...car.querySelectorAll(".car-slide")], track = car.querySelector(".car-track");
+  const tabs = car.querySelector(".car-tabs"), dots = car.querySelector(".car-dots"), cap = car.querySelector(".car-cap"), open = car.querySelector("[data-open]");
+  slides.forEach(s => {
+    const vid = VITRINAS[s.dataset.vitrina];
+    if (s.dataset.vitrina) s.dataset.src = vid ? new URL(LINKS.visor).origin + "/v/" + encodeURIComponent(vid) : LINKS.visor;
+    s.dataset.abs = new URL(s.dataset.src, location.href).href;
+  });
+  tabs.innerHTML = slides.map((s, i) => `<button type="button" role="tab" data-i="${i}">${esc(s.dataset.name)}</button>`).join("");
+  dots.innerHTML = slides.map((s, i) => `<button type="button" data-i="${i}" aria-label="${esc(s.dataset.name)}"></button>`).join("");
+  let cur = 0, visible = false;
+  function cargar(s) {
+    if (s.querySelector("iframe")) return;
+    s.innerHTML = `<iframe src="${esc(s.dataset.src)}" title="Calma Haven · ${esc(s.dataset.title)}" allow="fullscreen" allowfullscreen></iframe>`;
+  }
+  function ir(i) {
+    cur = (i + slides.length) % slides.length;
+    track.style.transform = `translateX(${-cur * 100}%)`;
+    tabs.querySelectorAll("button").forEach((b, k) => { b.setAttribute("aria-pressed", k === cur); b.setAttribute("aria-selected", k === cur); });
+    dots.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-current", k === cur));
+    cap.textContent = `${cur + 1} / ${slides.length} · ${slides[cur].dataset.title}`;
+    open.href = slides[cur].dataset.abs;
+    if (visible) cargar(slides[cur]);
+  }
+  car.addEventListener("click", e => {
+    const b = e.target.closest("[data-i]"); if (b) return ir(+b.dataset.i);
+    if (e.target.closest(".car-arr.prev")) ir(cur - 1);
+    if (e.target.closest(".car-arr.next")) ir(cur + 1);
+  });
+  // se carga solo cuando el carrusel entra en pantalla (los modelos pesan varios MB)
+  new IntersectionObserver((es, o) => { if (es.some(x => x.isIntersecting)) { visible = true; cargar(slides[cur]); o.disconnect(); } }, { rootMargin: "200px" }).observe(car);
+  ir(0);
+})();
 pintarInst();
 </script>
 </body>

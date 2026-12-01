@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CALMA HEAVEN · Simulación 4D Hidrosanitario</title>
+<style>
+:root{--bg:#0f1418;--pn:#161d23;--ln:#26313a;--tx:#e6edf2;--mu:#8a99a6;--ac:#3ddc84;--cr:#ff4d3d}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:13px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+#app{display:grid;grid-template-columns:1fr 300px;grid-template-rows:auto 1fr auto;height:100vh;width:100vw}
+#app>*{min-width:0}
+#app.collapsed{grid-template-columns:1fr 0}
+header{grid-column:1/3;display:flex;align-items:center;gap:14px;padding:8px 12px;border-bottom:1px solid var(--ln);background:var(--pn);flex-wrap:wrap}
+header h1{font-size:14px;margin:0;font-weight:600;white-space:nowrap}
+header .sub{color:var(--mu);font-size:12px}
+.kpi{display:flex;gap:16px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.kpi div{display:flex;flex-direction:column;align-items:flex-end}.kpi b{font-size:15px}.kpi span{font-size:11px;color:var(--mu)}
+#menu{background:none;border:1px solid var(--ln);color:var(--tx);border-radius:6px;padding:4px 9px;font-size:16px;cursor:pointer}
+#view{position:relative;overflow:hidden}
+#view canvas{display:block}
+#tip{position:absolute;pointer-events:none;background:#000c;border:1px solid var(--ln);border-radius:6px;padding:6px 8px;font-size:12px;display:none;max-width:260px}
+#legend{position:absolute;left:10px;top:10px;background:#0f1418cc;border:1px solid var(--ln);border-radius:6px;padding:6px 8px;font-size:11px}
+#legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+aside{background:var(--pn);border-left:1px solid var(--ln);overflow:auto;padding:10px 12px;grid-row:2/4;grid-column:2}
+#app.collapsed aside{display:none}
+aside h3{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin:14px 0 6px}
+aside h3:first-child{margin-top:2px}
+label.row{display:flex;align-items:center;gap:7px;padding:2px 0;cursor:pointer}
+label.row i{width:12px;height:12px;border-radius:3px;display:inline-block}
+select{background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:5px;padding:3px 6px}
+.act{padding:5px 0;border-bottom:1px solid var(--ln)}.act .t{display:flex;justify-content:space-between;gap:6px}.act .bar{height:4px;background:var(--ln);border-radius:2px;margin-top:4px}.act .bar>div{height:100%;border-radius:2px;background:var(--ac)}
+.act.c .bar>div{background:var(--cr)}
+#close{display:none}
+footer{grid-column:1;border-top:1px solid var(--ln);background:var(--pn);padding:6px 10px}
+.ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ctl button{background:var(--ac);color:#052;border:0;border-radius:6px;padding:5px 12px;font-weight:700;cursor:pointer}
+#slider{flex:1;min-width:120px;accent-color:var(--ac)}
+#gantt{width:100%;height:120px;display:block;margin-top:6px;cursor:pointer}
+#load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:14px}
+#scrim{display:none}
+@media (max-width:820px){
+ #app,#app.collapsed{grid-template-columns:1fr}
+ aside,#app.collapsed aside{display:block;position:fixed;top:0;right:0;bottom:0;width:min(86vw,320px);z-index:20;transform:translateX(100%);transition:transform .25s;grid-row:auto;grid-column:auto}
+ #app.drawer aside{transform:none}
+ #app.drawer #scrim{display:block;position:fixed;inset:0;background:#0008;z-index:15}
+ #close{display:block;float:right;background:none;border:0;color:var(--tx);font-size:20px;cursor:pointer}
+ footer{grid-column:1}
+ header{grid-column:1}
+ .kpi{gap:10px}.kpi b{font-size:13px}
+ #legend{display:none}
+ #gantt{height:90px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+ <header>
+  <div><h1>CALMA HEAVEN · Simulación 4D Hidrosanitario</h1><div class="sub">Life City BIM Management Hub · inicio 23-nov-2026 · Lun–Sáb, festivos CO</div></div>
+  <div class="kpi">
+   <div><b id="kDate">—</b><span>Fecha</span></div>
+   <div><b id="kDay">—</b><span>Día de obra</span></div>
+   <div><b id="kPct">—</b><span>Avance</span></div>
+   <div><b id="kAct">—</b><span>Tareas activas</span></div>
+   <button id="menu" title="Panel">☰</button>
+  </div>
+ </header>
+ <div id="view"><div id="load">Cargando modelo (5 MB)…</div><div id="legend"></div><div id="tip"></div></div>
+ <aside>
+  <button id="close" aria-label="Cerrar">✕</button>
+  <h3>Redes</h3><div id="reds"></div>
+  <h3>Vista</h3>
+  <label class="row"><input type="checkbox" id="cExist" checked>Arquitectura existente</label>
+  <label class="row"><input type="checkbox" id="cGhost">Fantasma de lo pendiente</label>
+  <label class="row"><input type="checkbox" id="cCrit">Solo ruta crítica</label>
+  <label class="row">Nivel <select id="sLv"><option value="">Todos</option><option>SOT</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option><option>TER</option></select></label>
+  <h3>Tareas en curso <span style="font-weight:400;text-transform:none;letter-spacing:0">· clic = ir</span></h3><div id="acts"></div>
+ </aside>
+ <footer>
+  <div class="ctl">
+   <button id="play">▶ Play</button>
+   <select id="speed"><option value="1">1 día/s</option><option value="3" selected>3 días/s</option><option value="7">7 días/s</option><option value="15">15 días/s</option></select>
+   <input type="range" id="slider" min="0" max="54" step="0.05" value="0">
+  </div>
+  <canvas id="gantt"></canvas>
+ </footer>
+ <div id="scrim"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const RED={"02_SANITARIA":["Sanitario","#ff0080"],"02B_SAN RECICLADO":["Sanitario reciclado","#8000ff"],"04_AF+ACS":["Agua fría + caliente","#1e5bff"],"04B_REUSO":["Agua fría reúso","#00d5e0"],"02C_VENTILACION":["Ventilación","#ff8040"],"02D_AGUA LLUVIA":["Agua lluvia","#2b2bb8"],"04C_RCI":["RCI","#a0004a"],"04D_HIDRONICO":["Hidrónico","#2fbf71"]};
+const $=id=>document.getElementById(id);
+const app=$('app');
+$('menu').onclick=()=>{ if(innerWidth<=820) app.classList.toggle('drawer'); else {app.classList.toggle('collapsed'); setTimeout(resize,30);} };
+$('close').onclick=$('scrim').onclick=()=>app.classList.remove('drawer');
+async function gunzipB64(url){const t=(await (await fetch(url)).text()).trim();const bin=Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+ const s=new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));return await new Response(s).text();}
+let S,T={},day=0,playing=false,meshes={},arq=[],ELEM={};
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0f1418);
+const view=$('view');const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));view.appendChild(renderer.domElement);
+const camera=new THREE.PerspectiveCamera(45,1,10,200000);camera.up.set(0,0,1);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x223344,0.55));const dl=new THREE.DirectionalLight(0xffffff,0.85);dl.position.set(1,-1.5,2);scene.add(dl);const dl2=new THREE.DirectionalLight(0x8899bb,0.35);dl2.position.set(-1.5,1,0.5);scene.add(dl2);
+function resize(){const r=view.getBoundingClientRect();renderer.setSize(r.width,r.height);camera.aspect=r.width/Math.max(1,r.height);camera.updateProjectionMatrix();drawGantt();}
+addEventListener('resize',resize);
+class Buf{constructor(n){this.a=new Float32Array(n);this.n=0;}push3(x,y,z){if(this.n+3>this.a.length){const b=new Float32Array(Math.max(this.a.length*2,this.n+3));b.set(this.a);this.a=b;}this.a[this.n++]=x;this.a[this.n++]=y;this.a[this.n++]=z;}get count(){return this.n/3;}done(){return this.a.subarray(0,this.n);}}
+function addBox(P,a,b){const[x0,y0,z0]=a,[x1,y1,z1]=b;const v=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];
+ for(const f of [[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]])for(const i of f)P.push3(v[i][0],v[i][1],v[i][2]);}
+const _ring=[];for(let i=0;i<12;i++)_ring.push([Math.cos(i/12*Math.PI*2),Math.sin(i/12*Math.PI*2)]);
+function addPrism(P,a,b,r){r=Math.max(r,1.2);const ax=a[0],ay=a[1],az=a[2],bx=b[0],by=b[1],bz=b[2];let dx=bx-ax,dy=by-ay,dz=bz-az;const len=Math.hypot(dx,dy,dz);if(len<0.01)return;dx/=len;dy/=len;dz/=len;
+ let ux=0,uy=0,uz=1;if(Math.abs(dz)>0.9){ux=1;uz=0;}let px=dy*uz-dz*uy,py=dz*ux-dx*uz,pz=dx*uy-dy*ux;const pl=Math.hypot(px,py,pz);px/=pl;py/=pl;pz/=pl;const qx=dy*pz-dz*py,qy=dz*px-dx*pz,qz=dx*py-dy*px;
+ const N=12,cx=new Float64Array(N),cy=new Float64Array(N),cz=new Float64Array(N);for(let i=0;i<N;i++){const c=_ring[i][0]*r,sn=_ring[i][1]*r;cx[i]=px*c+qx*sn;cy[i]=py*c+qy*sn;cz[i]=pz*c+qz*sn;}
+ for(let i=0;i<N;i++){const j=(i+1)%N;P.push3(ax+cx[i],ay+cy[i],az+cz[i]);P.push3(bx+cx[i],by+cy[i],bz+cz[i]);P.push3(ax+cx[j],ay+cy[j],az+cz[j]);P.push3(ax+cx[j],ay+cy[j],az+cz[j]);P.push3(bx+cx[i],by+cy[i],bz+cz[i]);P.push3(bx+cx[j],by+cy[j],bz+cz[j]);}
+ for(let i=1;i<N-1;i++){P.push3(ax+cx[0],ay+cy[0],az+cz[0]);P.push3(ax+cx[i+1],ay+cy[i+1],az+cz[i+1]);P.push3(ax+cx[i],ay+cy[i],az+cz[i]);P.push3(bx+cx[0],by+cy[0],bz+cz[0]);P.push3(bx+cx[i],by+cy[i],bz+cz[i]);P.push3(bx+cx[i+1],by+cy[i+1],bz+cz[i+1]);}}
+function addMesh(P,vs,ix){const v=vs.split(',');const i=ix.split(',');for(let k=0;k<i.length;k++){const o=(+i[k])*3;P.push3(+v[o],+v[o+1],+v[o+2]);}}
+function geomFromPositions(P){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P.done(),3));g.computeVertexNormals();return g;}
+async function init(){
+ S=await (await fetch('sched.json')).json();S.tareas.forEach(t=>T[t.id]=t);
+ $('slider').max=S.diasHabiles;
+ const [hs,ar]=await Promise.all([gunzipB64('geo_HS.txt'),gunzipB64('geo_ARQ.txt')]);
+ const pos={},rng={};
+ hs.split('\n').forEach(l=>{if(!l)return;const p=l.split('|');const id=p[1];if(!T[id])return;const P=(pos[id]=pos[id]||new Buf(4096));const R=(rng[id]=rng[id]||[]);const st=P.count;let eid,meta;
+  if(p[0]==='L'){const n=p[2].split(',').map(Number);addPrism(P,n.slice(0,3),n.slice(3,6),n[6]);eid=p[3];meta={dn:p[4],tipo:p[5],len:+p[6],cat:'Tubería'};}
+  else if(p[0]==='M'){addMesh(P,p[2],p[3]);eid=p[4];meta={dn:p[5],tipo:p[6],cat:p[7]};}
+  else{const n=p[2].split(',').map(Number);addBox(P,n.slice(0,3),n.slice(3,6));eid=p[3];meta={dn:p[4],tipo:p[5],cat:p[6]};}
+  R.push([st,P.count,eid]);ELEM[eid]=meta;});
+ for(const id in pos){if(!T[id])continue;const col=new THREE.Color(RED[T[id].act][1]);
+  const m=new THREE.Mesh(geomFromPositions(pos[id]),new THREE.MeshPhongMaterial({color:col,transparent:true,shininess:28,specular:0x333333}));m.userData={id,col,rng:rng[id]};scene.add(m);meshes[id]=m;}
+ const AP={EXISTENTE_LOSA:{v:[],i:[],o:.16,c:0x9aa5ad},EXISTENTE_MURO:{v:[],i:[],o:.06,c:0xc8d0d6},EXISTENTE_EST:{v:[],i:[],o:.18,c:0x7d8a93}};
+ ar.split('\n').forEach(l=>{if(!l)return;const p=l.split('|');const a=AP[p[1]];if(!a)return;const base=a.v.length/3;p[2].split(',').forEach(x=>a.v.push(+x));p[3].split(',').forEach(x=>a.i.push(+x+base));});
+ const box=new THREE.Box3();
+ for(const k in AP){const a=AP[k];if(!a.v.length)continue;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(a.v,3));g.setIndex(a.v.length/3>65535?new THREE.Uint32BufferAttribute(a.i,1):new THREE.Uint16BufferAttribute(a.i,1));g.computeVertexNormals();
+  const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:a.c,transparent:true,opacity:a.o,depthWrite:false,side:THREE.DoubleSide}));m.userData={arq:1};scene.add(m);arq.push(m);g.computeBoundingBox();box.union(g.boundingBox);}
+ if(box.isEmpty())for(const id in meshes){meshes[id].geometry.computeBoundingBox();box.union(meshes[id].geometry.boundingBox);}
+ const c=box.getCenter(new THREE.Vector3()),sz=box.getSize(new THREE.Vector3());const R=Math.max(sz.x,sz.y,sz.z);
+ controls.target.copy(c);camera.position.set(c.x+R*0.9,c.y-R*1.1,c.z+R*0.8);camera.near=R/500;camera.far=R*20;camera.updateProjectionMatrix();
+ const grid=new THREE.GridHelper(Math.ceil(R*1.4/100)*100,28,0x2a3640,0x1c252c);grid.rotation.x=Math.PI/2;grid.position.set(c.x,c.y,box.min.z-1);scene.add(grid);
+ // UI redes
+ const used=[...new Set(S.tareas.map(t=>t.act))];
+ $('reds').innerHTML=used.map(a=>`<label class="row"><input type="checkbox" data-a="${a}" checked><i style="background:${RED[a][1]}"></i>${RED[a][0]}</label>`).join('');
+ $('legend').innerHTML=used.map(a=>`<div><i style="background:${RED[a][1]}"></i>${RED[a][0]}</div>`).join('')+'<div style="margin-top:4px"><i style="background:#3ddc84"></i>En curso <i style="background:#ff4d3d;margin-left:6px"></i>Crítica</div>';
+ document.querySelectorAll('#reds input,#cExist,#cGhost,#cCrit,#sLv').forEach(e=>e.onchange=update);
+ $('load').remove();resize();update();animate();
+}
+const fmt=s=>{const d=new Date(s+'T12:00:00');return d.toLocaleDateString('es-CO',{day:'2-digit',month:'short',year:'numeric'});};
+function update(){
+ const on=new Set([...document.querySelectorAll('#reds input')].filter(e=>e.checked).map(e=>e.dataset.a));
+ const ghost=$('cGhost').checked,crit=$('cCrit').checked,lv=$('sLv').value;
+ arq.forEach(m=>m.visible=$('cExist').checked);
+ let done=0,tot=0;const act=[];
+ for(const id in T){const t=T[id];tot+=t.dur;const prog=Math.min(Math.max(day-t.es,0),t.dur);done+=prog;
+  const m=meshes[id];const vis=on.has(t.act)&&(!crit||t.crit)&&(!lv||t.lv===lv);
+  if(day>=t.es&&day<t.ef)act.push(t);
+  if(!m)continue;
+  if(!vis){m.visible=false;continue;}
+  if(day>=t.ef){m.visible=true;m.material.color.copy(m.userData.col);m.material.opacity=1;}
+  else if(day>=t.es){m.visible=true;m.material.color.set(t.crit?0xff4d3d:0x3ddc84);m.material.opacity=1;}
+  else{m.visible=ghost;m.material.color.copy(m.userData.col);m.material.opacity=.06;}
+  m.material.depthWrite=m.material.opacity>.5;}
+ const di=Math.min(Math.floor(day),S.diasHabiles-1);
+ $('kDate').textContent=fmt(S.dias[di]);$('kDay').textContent=`${Math.min(Math.floor(day)+1,S.diasHabiles)} / ${S.diasHabiles}`;
+ $('kPct').textContent=(100*done/tot).toFixed(1)+' %';$('kAct').textContent=act.length;
+ $('acts').innerHTML=act.length?act.map(t=>`<div class="act ${t.crit?'c':''}" data-id="${t.id}" style="cursor:pointer" title="Ir a la tarea"><div class="t"><span>${t.id}</span><span>${Math.round(100*(day-t.es)/t.dur)}%</span></div><div style="color:var(--mu);font-size:11px">${fmt(t.start)} → ${fmt(t.end)} · ${t.dur} d · holgura ${t.tf}</div><div class="bar"><div style="width:${100*(day-t.es)/t.dur}%"></div></div></div>`).join(''):'<div style="color:var(--mu)">'+(day>=S.diasHabiles?'Obra hidrosanitaria terminada':'Sin tareas en curso')+'</div>';
+ $('slider').value=day;drawGantt();}
+// mini gantt por red
+function drawGantt(){if(!S)return;const cv=$('gantt'),r=cv.getBoundingClientRect(),dp=devicePixelRatio||1;cv.width=r.width*dp;cv.height=r.height*dp;const x=cv.getContext('2d');x.scale(dp,dp);
+ const acts=[...new Set(S.tareas.map(t=>t.act))];const L=110,W=r.width-L-6,H=r.height,rh=(H-14)/acts.length,N=S.diasHabiles;
+ x.fillStyle='#8a99a6';x.font='10px system-ui';
+ const stp=W<420?15:W<700?10:5;for(let k=0;k<=N;k+=stp){const px=L+W*k/N;x.fillStyle='#26313a';x.fillRect(px,0,1,H-12);x.fillStyle='#8a99a6';if(k<N)x.fillText(S.dias[k].slice(5),px+2,H-2);}
+ acts.forEach((a,i)=>{x.fillStyle='#8a99a6';x.fillText(RED[a][0],4,i*rh+rh*.7);
+  S.tareas.filter(t=>t.act===a).forEach(t=>{const x0=L+W*t.es/N,w=Math.max(2,W*t.dur/N-1);x.fillStyle=day>=t.ef?RED[a][1]:day>=t.es?(t.crit?'#ff4d3d':'#3ddc84'):'#33414c';x.fillRect(x0,i*rh+2,w,rh-4);
+   if(t.crit){x.strokeStyle='#ff4d3d';x.lineWidth=1;x.strokeRect(x0+.5,i*rh+2.5,w-1,rh-5);}});});
+ const px=L+W*Math.min(day,N)/N;x.fillStyle='#fff';x.fillRect(px,0,2,H-12);}
+function flyTo(id){const m=meshes[id];if(!m)return;m.geometry.computeBoundingSphere();const bs=m.geometry.boundingSphere;const dir=camera.position.clone().sub(controls.target).normalize();const dist=Math.max(bs.radius*2.6,300);
+ const from=camera.position.clone(),toP=bs.center.clone().add(dir.multiplyScalar(dist)),fromT=controls.target.clone(),t0=performance.now();
+ (function step(){const k=Math.min(1,(performance.now()-t0)/600),e=k<.5?2*k*k:-1+(4-2*k)*k;camera.position.lerpVectors(from,toP,e);controls.target.lerpVectors(fromT,bs.center,e);if(k<1)requestAnimationFrame(step);})();}
+$('gantt').onclick=e=>{const r=e.target.getBoundingClientRect();const L=110,W=r.width-L-6,N=S.diasHabiles;const acts=[...new Set(S.tareas.map(t=>t.act))];const rh=(r.height-14)/acts.length;
+ const x=e.clientX-r.left,y=e.clientY-r.top;const row=Math.floor(y/rh);const d=(x-L)/W*N;
+ const hitT=acts[row]&&S.tareas.find(t=>t.act===acts[row]&&d>=t.es&&d<t.ef);
+ if(hitT){day=hitT.es+0.01;update();flyTo(hitT.id);return;}
+ day=Math.max(0,Math.min(N,d));update();};
+$('acts').onclick=e=>{const a=e.target.closest('.act');if(a)flyTo(a.dataset.id);};
+$('slider').oninput=e=>{day=+e.target.value;update();};
+$('play').onclick=()=>{playing=!playing;if(playing&&day>=S.diasHabiles)day=0;$('play').textContent=playing?'❚❚ Pausa':'▶ Play';};
+let last=performance.now();
+function animate(now){requestAnimationFrame(animate);now=now||performance.now();const dt=(now-last)/1000;last=now;
+ if(playing){day+=dt*+$('speed').value;if(day>=S.diasHabiles){day=S.diasHabiles;playing=false;$('play').textContent='▶ Play';}update();}
+ controls.update();renderer.render(scene,camera);}
+// tooltip
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),tip=$('tip');
+renderer.domElement.addEventListener('pointermove',e=>{const r=renderer.domElement.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mouse,camera);
+ const hit=ray.intersectObjects(Object.values(meshes).filter(m=>m.visible&&m.material.opacity>.5))[0];
+ if(!hit){tip.style.display='none';return;}const t=T[hit.object.userData.id];const vi=hit.face.a;const rg=(hit.object.userData.rng||[]).find(x=>vi>=x[0]&&vi<x[1]);const em=rg?ELEM[rg[2]]:null;
+ const el=em?`<div style="margin-top:4px;padding-top:4px;border-top:1px solid #26313a">${em.cat}${em.dn?' · Ø '+em.dn:''}${em.len?' · '+em.len.toFixed(2)+' m':''}<br><span style="color:#8a99a6">${em.tipo} · id ${rg[2]}</span></div>`:'';
+ tip.innerHTML=`<b>${t.id}</b><br>${RED[t.act][0]} · ${t.lv}<br>${fmt(t.start)} → ${fmt(t.end)} (${t.dur} d)<br>${t.ml.toFixed(1)} ml · ${t.fit} uniones${t.eq?` · ${t.eq} equipos`:''}<br>Holgura ${t.tf} d${t.crit?' · <span style="color:#ff4d3d">CRÍTICA</span>':''}${el}`;
+ tip.style.display='block';tip.style.left=Math.min(e.clientX-r.left+12,r.width-270)+'px';tip.style.top=(e.clientY-r.top+12)+'px';});
+init().catch(e=>{$('load').textContent='Error cargando: '+e.message;console.error(e);});
+</script>
+</body>
+</html>
