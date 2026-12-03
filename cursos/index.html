@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Curso BIM · Life City BIM Management Hub</title>
+<meta name="description" content="Guía de implementación BIM para diseño y construcción: Revit, Navisworks, MS Project y el proceso completo en video." />
+<meta name="theme-color" content="#0b1f4a" />
+<style>
+  :root{
+    --navy:#0b1f4a; --navy-2:#13306b; --navy-3:#1b3f86;
+    --gold:#b8963e; --gold-2:#d8b765;
+    --bg:#f3f5f9; --card:#fff; --ink:#14213d; --muted:#667085; --line:#e1e6ef;
+    --ok:#1f9d55; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+  button{font:inherit;cursor:pointer}
+  header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:12px 22px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:14px}
+  .brand i{display:inline-grid;place-items:center;width:30px;height:30px;border:2px solid var(--gold);border-radius:6px;color:var(--gold);font-style:normal;font-size:15px}
+  header h1{margin:0;font-size:15px;font-weight:600;color:#cfd8ee;flex:1;min-width:200px}
+  .overall{display:flex;align-items:center;gap:12px;min-width:240px}
+  .bar{flex:1;height:9px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+  .bar>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-2));transition:width .4s}
+  .overall b{font-size:13px;white-space:nowrap}
+  .layout{flex:1;display:grid;grid-template-columns:340px 1fr;min-height:0}
+  aside{background:var(--card);border-right:1px solid var(--line);overflow-y:auto;padding:16px}
+  aside input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:12px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+  .stat{background:var(--bg);border-radius:10px;padding:8px;text-align:center}
+  .stat b{display:block;font-size:20px;color:var(--navy)}
+  .stat small{color:var(--muted);font-size:11px}
+  .group{margin:16px 0 6px;display:flex;align-items:center;gap:8px;font-weight:800;color:var(--navy);font-size:15px}
+  .group span{background:var(--navy);color:var(--gold-2);width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-size:14px}
+  .mod{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;color:var(--ink)}
+  .mod:hover{background:var(--bg)}
+  .mod.active{background:#eaf0fb;border-color:var(--navy-3)}
+  .badge{flex:none;width:30px;height:30px;border-radius:8px;background:var(--navy);color:var(--gold-2);display:grid;place-items:center;font-weight:800;font-size:14px}
+  .mod.done .badge{background:var(--ok);color:#fff}
+  .mod .t{flex:1;min-width:0}
+  .mod .t b{display:block;font-size:14px}
+  .mod .t small{color:var(--muted);font-size:12px}
+  .mini{height:4px;background:var(--line);border-radius:9px;margin-top:5px;overflow:hidden}
+  .mini span{display:block;height:100%;background:var(--gold);width:0}
+  main{overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:16px}
+  .player-wrap{background:#000;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/9;width:100%;max-height:68vh;box-shadow:0 8px 28px rgba(11,31,74,.25)}
+  #player,#player iframe{width:100%;height:100%;border:0}
+  .info{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:grid;gap:12px}
+  .kicker{color:var(--gold);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  .info h2{margin:2px 0 0;font-size:22px;color:var(--navy)}
+  .info p{margin:0;color:#3a475f;line-height:1.55}
+  .actions{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{border:1px solid var(--navy);background:#fff;color:var(--navy);padding:9px 14px;border-radius:10px;font-weight:700;text-decoration:none;font-size:14px}
+  .btn.primary{background:var(--navy);color:#fff}
+  .btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+  .btn:hover{filter:brightness(1.08)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .box h3{margin:0 0 8px;font-size:14px;color:var(--navy)}
+  textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;resize:vertical}
+  .muted{color:var(--muted);font-size:13px}
+  .note{background:#fff8e6;border:1px solid #f1dca0;color:#6b5314;border-radius:10px;padding:8px 12px;font-size:13px}
+  footer{background:var(--navy);color:#9fb0d6;text-align:center;font-size:11px;letter-spacing:.06em;padding:8px}
+  .menu-btn{display:none}
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr}
+    aside{position:fixed;inset:0 20% 0 0;z-index:20;transform:translateX(-105%);transition:transform .25s;box-shadow:6px 0 24px rgba(0,0,0,.25)}
+    aside.open{transform:none}
+    .menu-btn{display:inline-block;background:none;border:1px solid var(--gold);color:var(--gold-2);border-radius:8px;padding:6px 10px}
+    .two{grid-template-columns:1fr}
+    .player-wrap{max-height:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir módulos">☰ Módulos</button>
+  <div class="brand"><i>L</i>LIFE CITY</div>
+  <h1>Guía de implementación BIM para diseño y construcción</h1>
+  <div class="overall" title="Progreso total del curso">
+    <div class="bar"><span id="overallBar"></span></div><b id="overallTxt">0%</b>
+  </div>
+</header>
+
+<div class="layout">
+  <aside id="side">
+    <input id="q" type="search" placeholder="Buscar módulo (Revit, clash, MEP…)" />
+    <div class="stats">
+      <div class="stat"><b id="sDone">0</b><small>módulos listos</small></div>
+      <div class="stat"><b id="sVideos">0</b><small>videos vistos</small></div>
+      <div class="stat"><b id="sLeft">0</b><small>por ver</small></div>
+    </div>
+    <div id="list"></div>
+  </aside>
+
+  <main>
+    <div class="player-wrap"><div id="player"></div></div>
+    <section class="info">
+      <div>
+        <div class="kicker" id="kicker"></div>
+        <h2 id="title"></h2>
+      </div>
+      <p id="desc"></p>
+      <div class="muted" id="progressTxt"></div>
+      <div class="actions">
+        <button class="btn" id="prev">← Módulo anterior</button>
+        <button class="btn" id="toggleDone">Marcar módulo como completado</button>
+        <button class="btn primary" id="next">Siguiente módulo →</button>
+        <a class="btn" id="yt" target="_blank" rel="noopener">Abrir lista en YouTube ↗</a>
+      </div>
+    </section>
+    <div class="two">
+      <section class="box">
+        <h3>📝 Mis notas de este módulo</h3>
+        <textarea id="notes" placeholder="Atajos, comandos, dudas para la coordinación…"></textarea>
+        <div class="muted">Se guardan automáticamente en este dispositivo.</div>
+      </section>
+      <section class="box">
+        <h3>🎯 Ruta recomendada</h3>
+        <div class="muted">Tecnología (A→D) para dominar las herramientas y luego Proceso (1→6) para aplicarlas en un proyecto real, desde el levantamiento hasta el presupuesto.</div>
+        <p class="muted" style="margin-top:10px">Un video se cuenta como visto cuando lo reproduces hasta el final.</p>
+        <button class="btn" id="reset" style="margin-top:6px">Reiniciar mi progreso</button>
+      </section>
+    </div>
+    <div class="note" id="offlineNote" hidden>No se pudo cargar el reproductor de YouTube. Revisa tu conexión o usa «Abrir lista en YouTube».</div>
+  </main>
+</div>
+<footer>AYUDAMOS A PERSONAS Y EMPRESAS A MEJORAR LA HABITABILIDAD DE LAS CIUDADES · @PROYECTOS.LIFECITY</footer>
+
+<script>
+/* ============================================================
+   CONTENIDO — edita aquí. Cada módulo apunta a una lista de
+   reproducción de YouTube (el valor de "list=" en el link).
+   ============================================================ */
+const PL = {
+  revit:  'PLiMOLHfp2jQ87j9Bdzh9LXF0JYTBPdZpf',
+  navis:  'PLiMOLHfp2jQ8Z8H1xTrc1q_wcu2nr4XD4',
+  arq:    'PLiMOLHfp2jQ_sihQgfW-u0sEJXoxVNp7B'
+};
+const GROUPS = [
+  { id:'tec', n:'1', name:'Tecnología' },
+  { id:'pro', n:'2', name:'Proceso' }
+];
+const MODULES = [
+  { id:'A', group:'tec', title:'Revit (3D)', list:PL.revit,
+    desc:'Revit, el software de modelado 3D más reconocido del mercado, para crear representaciones tridimensionales precisas y detalladas. Permite una visualización completa y facilita la coordinación entre los equipos.' },
+  { id:'B', group:'tec', title:'Google Workspace', list:PL.revit,
+    desc:'Herramienta complementaria para el desarrollo BIM: facilita la colaboración, comunicación y organización de los equipos de arquitectura, ingeniería y construcción.' },
+  { id:'C', group:'tec', title:'Autodesk Navisworks', list:PL.navis,
+    desc:'Integra modelos de distintas disciplinas (arquitectura, estructura y MEP) para detectar interferencias (clash detection), revisar constructibilidad y simular la secuencia constructiva (4D). Clave para anticipar errores antes de llegar a obra.' },
+  { id:'D', group:'tec', title:'Microsoft Project', list:PL.navis,
+    desc:'Planifica, programa y controla cronogramas de obra. En BIM vincula el modelo 3D con el tiempo (4D) para simular fases constructivas, optimizar recursos y prever impactos ante cambios de diseño.' },
+
+  { id:'1', group:'pro', title:'Levantamiento arquitectónico de lo existente', list:PL.revit,
+    desc:'Documenta y modela las condiciones actuales del espacio antes de iniciar el diseño.' },
+  { id:'2', group:'pro', title:'Modelado Arquitectónico', list:PL.arq,
+    desc:'Crea modelos arquitectónicos en 3D con detalles precisos, incluyendo todos los elementos estructurales y de diseño necesarios.' },
+  { id:'3', group:'pro', title:'Modelado MEP', list:PL.navis,
+    desc:'Modela los sistemas de mecánica, electricidad y plomería para una integración completa en el modelo BIM, asegurando que todos los sistemas técnicos encajen en el diseño.' },
+  { id:'4', group:'pro', title:'Coordinación y Detallado', list:PL.navis,
+    desc:'Integra y coordina el modelo arquitectónico y MEP para identificar conflictos y resolverlos antes de la construcción.' },
+  { id:'5', group:'pro', title:'Planos Constructivos', list:PL.navis,
+    desc:'Genera un manual detallado que sirva de guía durante la construcción, asegurando una ejecución alineada con el cronograma.' },
+  { id:'6', group:'pro', title:'Presupuesto', list:PL.navis,
+    desc:'Extrae cantidades exactas de materiales desde el modelo, lo que permite una planificación más precisa de los recursos.' }
+];
+
+/* ============================================================
+   Estado (localStorage)
+   ============================================================ */
+const KEY = 'lc-curso-bim-v1';
+let S = load();
+function load(){
+  try { return Object.assign({done:{}, watched:{}, total:{}, last:{}, notes:{}, current:'A'}, JSON.parse(localStorage.getItem(KEY)||'{}')); }
+  catch { return {done:{}, watched:{}, total:{}, last:{}, notes:{}, current:'A'}; }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch{} }
+
+const $ = id => document.getElementById(id);
+const mod = id => MODULES.find(m => m.id === id);
+const watchedCount = id => (S.watched[id]||[]).length;
+function modPct(id){
+  if (S.done[id]) return 100;
+  const t = S.total[id];
+  return t ? Math.min(100, Math.round(watchedCount(id)/t*100)) : 0;
+}
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ============================================================
+   Render
+   ============================================================ */
+function renderList(){
+  const term = $('q').value.trim().toLowerCase();
+  let html = '';
+  for (const g of GROUPS){
+    const items = MODULES.filter(m => m.group===g.id &&
+      (!term || (m.title+' '+m.desc).toLowerCase().includes(term)));
+    if (!items.length) continue;
+    html += `<div class="group"><span>${g.n}</span>${g.name}</div>`;
+    for (const m of items){
+      const p = modPct(m.id);
+      html += `<button class="mod ${m.id===S.current?'active':''} ${S.done[m.id]?'done':''}" data-id="${m.id}">
+        <div class="badge">${S.done[m.id]?'✓':m.id}</div>
+        <div class="t"><b>${esc(m.title)}</b><small>${p}% completado</small>
+        <div class="mini"><span style="width:${p}%"></span></div></div></button>`;
+    }
+  }
+  $('list').innerHTML = html || '<p class="muted">Sin resultados.</p>';
+}
+function renderStats(){
+  const done = MODULES.filter(m => S.done[m.id]).length;
+  const avg = Math.round(MODULES.reduce((a,m)=>a+modPct(m.id),0)/MODULES.length);
+  $('overallBar').style.width = avg+'%';
+  $('overallTxt').textContent = avg+'%';
+  $('sDone').textContent = done;
+  $('sVideos').textContent = MODULES.reduce((a,m)=>a+watchedCount(m.id),0);
+  $('sLeft').textContent = MODULES.length - done;
+}
+function renderCurrent(){
+  const m = mod(S.current), g = GROUPS.find(x=>x.id===m.group);
+  $('kicker').textContent = `${g.n} · ${g.name} · Módulo ${m.id}`;
+  $('title').textContent = m.title;
+  $('desc').textContent = m.desc;
+  $('yt').href = 'https://www.youtube.com/playlist?list='+m.list;
+  const t = S.total[m.id];
+  $('progressTxt').textContent = t ? `Videos vistos: ${watchedCount(m.id)} de ${t}` : 'Reproduce la lista para ver tu avance por video.';
+  const d = !!S.done[m.id];
+  $('toggleDone').textContent = d ? '✓ Completado (clic para desmarcar)' : 'Marcar módulo como completado';
+  $('toggleDone').classList.toggle('ok', d);
+  $('notes').value = S.notes[m.id] || '';
+  const i = MODULES.indexOf(m);
+  $('prev').disabled = i===0; $('next').disabled = i===MODULES.length-1;
+  $('prev').style.opacity = i===0 ? .4 : 1; $('next').style.opacity = i===MODULES.length-1 ? .4 : 1;
+  document.title = `${m.title} · Curso BIM Life City`;
+  renderList(); renderStats();
+}
+
+/* ============================================================
+   Reproductor YouTube (IFrame API)
+   ============================================================ */
+let yt = null, ytReady = false;
+function onYouTubeIframeAPIReady(){
+  const m = mod(S.current);
+  yt = new YT.Player('player', {
+    width:'100%', height:'100%',
+    playerVars:{ listType:'playlist', list:m.list, index:S.last[m.id]||0, rel:0, modestbranding:1, playsinline:1 },
+    events:{
+      onReady:()=>{ ytReady = true; syncTotal(); },
+      onStateChange:onState,
+      onError:()=>{ $('offlineNote').hidden = false; }
+    }
+  });
+}
+function syncTotal(){
+  try{
+    const pl = yt.getPlaylist();
+    if (pl && pl.length){ S.total[S.current] = pl.length; save(); renderCurrent(); }
+  }catch{}
+}
+function onState(e){
+  const id = S.current;
+  try{
+    if (e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.CUED){
+      const idx = yt.getPlaylistIndex(); if (idx>=0){ S.last[id] = idx; save(); }
+      syncTotal();
+    }
+    if (e.data === YT.PlayerState.ENDED){
+      const vid = (yt.getVideoData()||{}).video_id;
+      if (vid){
+        const w = S.watched[id] = S.watched[id] || [];
+        if (!w.includes(vid)) w.push(vid);
+        if (S.total[id] && w.length >= S.total[id]) S.done[id] = true;
+        save(); renderCurrent();
+      }
+    }
+  }catch{}
+}
+function loadModule(id){
+  S.current = id; save();
+  const m = mod(id);
+  renderCurrent();
+  $('side').classList.remove('open');
+  if (ytReady) {
+    yt.loadPlaylist({ listType:'playlist', list:m.list, index:S.last[id]||0 });
+    setTimeout(syncTotal, 1500);
+  }
+}
+
+/* ============================================================
+   Eventos
+   ============================================================ */
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('.mod'); if (b) loadModule(b.dataset.id);
+});
+$('q').addEventListener('input', renderList);
+$('menuBtn').addEventListener('click', () => $('side').classList.toggle('open'));
+$('prev').addEventListener('click', () => { const i=MODULES.indexOf(mod(S.current)); if(i>0) loadModule(MODULES[i-1].id); });
+$('next').addEventListener('click', () => { const i=MODULES.indexOf(mod(S.current)); if(i<MODULES.length-1) loadModule(MODULES[i+1].id); });
+$('toggleDone').addEventListener('click', () => { S.done[S.current] = !S.done[S.current]; save(); renderCurrent(); });
+$('notes').addEventListener('input', e => { S.notes[S.current] = e.target.value; save(); });
+$('reset').addEventListener('click', () => {
+  if (confirm('¿Borrar todo tu progreso y tus notas en este dispositivo?')){
+    localStorage.removeItem(KEY); S = load(); renderCurrent();
+  }
+});
+
+renderCurrent();
+const tag = document.createElement('script');
+tag.src = 'https://www.youtube.com/iframe_api';
+tag.onerror = () => { $('offlineNote').hidden = false; };
+document.head.appendChild(tag);
+</script>
+</body>
+</html>
